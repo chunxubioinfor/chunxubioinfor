@@ -443,19 +443,19 @@ def street_tile(rng, seed_x):
 def footer():
     rng = random.Random(17)
     view(0, 0)
-    s = 1.12
+    s = 1.3
     defs = ""
     tiles = ""
-    for k, (ax, ay) in enumerate(((14, 8), (736, 8))):
+    for k, (ax, ay) in enumerate(((10, 14), (622, 14))):
         a, b, c, d = Q(-.3, -.3, 40), Q(9.3, -.3, 40), Q(9.3, 2.5, 0), Q(-.3, 2.5, 0)
         defs += (f'<clipPath id="strip{k}"><path d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}L{c[0]:.1f} {c[1]:.1f}'
                  f'L{d[0]:.1f} {d[1]:.1f}Z"/></clipPath>')
-        tx, ty = ax - s * Q(-.3, 2.5)[0], 118 - s * Q(4.5, 2.5)[1] + ay
-        tiles += f'<g transform="translate({tx:.1f} {ty - 22:.1f}) scale({s})">{street_tile(rng, k)}</g>'
-    text = (f'<text x="450" y="64" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.3" fill="{INK}">'
+        tx, ty = ax - s * Q(-.3, 2.5)[0], 112 - s * Q(4.5, 2.5)[1] + ay
+        tiles += f'<g transform="translate({tx:.1f} {ty - 6:.1f}) scale({s})">{street_tile(rng, k)}</g>'
+    text = (f'<text x="450" y="58" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.3" fill="{INK}">'
             f'Thanks for visiting Chunxu City</text>'
-            f'<text x="450" y="89" text-anchor="middle" font-size="13" fill="{SUB}">The city above grows from my commits, rebuilt every day</text>')
-    return frame(900, 140, tiles + text, defs)
+            f'<text x="450" y="82" text-anchor="middle" font-size="12.5" fill="{SUB}">The city above grows from my commits, rebuilt every day</text>')
+    return frame(900, 120, tiles + text, defs)
 
 
 ASSETS = {
@@ -467,7 +467,7 @@ ASSETS = {
     "metro.svg": metro,
     "button-linkedin.svg": lambda: button("LinkedIn", LINKEDIN_ICON),
     "button-email.svg": lambda: button("chunxuhan007@gmail.com", EMAIL_ICON),
-    "footer.svg": footer,
+    "footer-city.svg": footer,
 }
 
 

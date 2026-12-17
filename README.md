@@ -39,4 +39,4 @@ Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/co
 Happy to talk bioinformatics, data and AI tooling: reach me on [LinkedIn](https://www.linkedin.com/in/chunxu-han/) or by [email](mailto:chunxuhan007@gmail.com).
 Like the city? ⭐ [commit-diorama](https://github.com/chunxubioinfor/commit-diorama) or grab me a [coffee at the corner café ☕](https://buymeacoffee.com/chunxuhan).
 
-<img src="assets/footer.svg" alt="A street with a car driving past: thanks for visiting Chunxu City" width="100%">
+<img src="assets/footer-city.svg" alt="A street with a car driving past: thanks for visiting Chunxu City" width="100%">
