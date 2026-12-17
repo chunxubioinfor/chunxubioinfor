@@ -16,7 +16,7 @@ Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/co
 ## 🏢 Landmarks
 
 <p align="center">
-<a href="https://github.com/chunxubioinfor/DailyJobMatch"><img src="assets/landmark-dailyjobmatch.svg" width="49%" alt="DailyJobMatch: LinkedIn jobs ranked against your CV every day, 207 stars"></a>
+<a href="https://github.com/chunxubioinfor/DailyJobMatch"><img src="assets/landmark-djm.svg" width="49%" alt="DailyJobMatch: LinkedIn jobs ranked against your CV every day"></a>
 <a href="https://github.com/chunxubioinfor/commit-diorama"><img src="assets/landmark-commit-diorama.svg" width="49%" alt="commit-diorama: the tool that builds this city from my commits"></a>
 </p>
 <p align="center">

@@ -17,7 +17,7 @@ try:
 except ImportError:
     sys.path.insert(0, os.path.join(HERE, "..", "..", "commit-diorama"))
 
-from commit_diorama.engine import FONT, clouds, compact, faces, shade  # noqa: E402
+from commit_diorama.engine import FONT, card, clouds, faces, shade  # noqa: E402
 from commit_diorama.themes.city import common  # noqa: E402
 from commit_diorama.themes.city.common import (  # noqa: E402
     CAR_COLORS, D, GLASS, GREENS, Q, box, car, fq, glaze, lamp, line, multi, poly, rq, tile, top_quad, tower, traffic, tree, windows)
@@ -26,7 +26,7 @@ from commit_diorama.themes.city.metropolis import zoned  # noqa: E402
 
 ACCENT, INK, SUB = "#4a6fbd", "#1f2937", "#57606a"
 SKY = ("#d5eafb", "#f7fbff")
-SLOPE = 5.1 / 12  # screen rise per pixel along a front face (+x world direction)
+SLOPE = common.U[1] / common.U[0]  # screen rise per pixel along a front face (+x world direction)
 
 
 def view(ox, oy):
@@ -35,14 +35,8 @@ def view(ox, oy):
 
 
 def frame(w, h, body, defs="", bg=SKY):
-    """The commit-diorama card: rounded, sky gradient, subtle border."""
-    return compact(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">'
-        f'<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{bg[0]}"/>'
-        f'<stop offset="1" stop-color="{bg[1]}"/></linearGradient>'
-        f'<clipPath id="clip"><rect width="{w}" height="{h}" rx="18"/></clipPath>{defs}</defs>'
-        f'<g clip-path="url(#clip)"><rect width="{w}" height="{h}" fill="url(#bg)"/>{body}</g>'
-        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="#d0d7de" stroke-opacity=".7"/></svg>')
+    """The commit-diorama card at any size: rounded, sky gradient, subtle border."""
+    return card(body, bg, defs, w, h)
 
 
 def face_text(x, y, z, text, size, fill, weight=700, anchor="start", spacing=0):
@@ -63,8 +57,8 @@ def slab(x0, x1, y0, y1, top="#d6dbe1", depth=6):
 # ---------- banner ----------
 
 def sky(rng, w, n, ys, scale=.8):
-    """Clouds drifting across a card of width w (engine.clouds assumes the 900 px card)."""
-    return clouds(rng, n, ys, scale).replace(";980 ", f";{w + 80} ")
+    """Clouds drifting across a card of width w."""
+    return clouds(rng, n, ys, scale, w)
 
 
 def banner():
@@ -160,11 +154,11 @@ def landmark_dailyjobmatch():
     scene += tower(x0, x1, y0, y1, "#6f9bd6", h, rng, "antenna")
     f, r = windows(x0, x1, y0, y1, 3, h * .58 - 2, 4, 3, floor=3, win=1.3, pad=.12)
     scene += lit_windows(f + r, rng)
-    # rooftop billboard with the star count
+    # rooftop billboard
     a, b, zb = x0 + .25, x1 - .25, h + 4
     scene += box(a + .15, a + .25, .7, .8, h, zb, faces("#4b5563", .3, .2)) + box(b - .25, b - .15, .7, .8, h, zb, faces("#4b5563", .3, .2))
     scene += box(a - .25, b + .25, .68, .82, zb, zb + 10, ("#e5e7eb", "#1f2937", "#111827"))
-    scene += face_text((a + b) / 2, .82, zb + 2.4, "★ 207", 6.6, "#fde047", 800, "middle")
+    scene += face_text((a + b) / 2, .82, zb + 2.4, "JOBS", 6.6, "#fde047", 800, "middle", 1)
     for k in range(5):
         bx, by = Q(a - .2 + k * (b - a + .4) / 4, .82, zb + 10.2)
         scene += f'<circle cx="{bx:.1f}" cy="{by:.1f}" r=".7" fill="#fde047">{blink(1.0, -.5 * (k % 2), .2)}</circle>'
@@ -173,13 +167,12 @@ def landmark_dailyjobmatch():
                    scaled(scene, 2.55, base, (318, 262)))
 
 
-def diorama_load(content_at):
+def diorama_load():
     """A mini metropolis tile hanging from the crane hook (drawn around the origin)."""
-    rng = random.Random(3)
     out = box(-.55, .55, -.55, .55, -1.6, 0, ("#9fd17c", "#a4adb8", "#8a94a1"), q=D)
     for bx, by, hh, col in ((-.3, -.3, 4, "#a5bfe4"), (.05, -.3, 7, "#7fa2d8"), (-.3, .1, 2.6, "#f6ead7"), (.15, .15, 3.2, "#e3cfae")):
         out += box(bx, bx + .25, by, by + .25, 0, hh, faces(col, .4, .15), q=D)
-    out += f'<path d="M0 -14L-4 -1M0 -14L4 1M0 -14L0 -9" stroke="#374151" stroke-width=".5" fill="none"/>'
+    out += '<path d="M0 -14L-4 -1M0 -14L4 1M0 -14L0 -9" stroke="#374151" stroke-width=".5" fill="none"/>'
     return out
 
 
@@ -212,7 +205,7 @@ def crane(x, y, mast, dur=10.0):
             f'<animate attributeName="y2" values="{";".join(f"{p[1] - 14:.1f}" for p in loads)}" {an}/></line>')
     rel = ";".join(f"{p[0] - loads[0][0]:.1f} {p[1] - loads[0][1]:.1f}" for p in loads)
     out += (f'<g transform="translate({loads[0][0]:.1f} {loads[0][1]:.1f})"><g>'
-            f'<animateTransform attributeName="transform" type="translate" values="{rel}" {an}/>{diorama_load(0)}</g></g>')
+            f'<animateTransform attributeName="transform" type="translate" values="{rel}" {an}/>{diorama_load()}</g></g>')
     out += (f'<line x1="{mx:.1f}" y1="{my:.1f}" x2="{tips[0][0]:.1f}" y2="{tips[0][1]:.1f}" stroke="#f4c430" stroke-width="2.2">'
             f'<animate attributeName="x2" values="{vals(tips, 0)}" {an}/><animate attributeName="y2" values="{vals(tips, 1)}" {an}/></line>')
     return out
@@ -368,12 +361,13 @@ def route(stops):
         if by != ay:
             pts.append((ax + k, by) if bend == "early" else (bx - k, ay))
         pts.append((bx, by))
-    d, r = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}", 16
+    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
     for p, c, nx in zip(pts, pts[1:], pts[2:] + [None]):
         if nx is None or abs((c[0] - p[0]) * (nx[1] - c[1]) - (c[1] - p[1]) * (nx[0] - c[0])) < 1e-6:
             d += f"L{c[0]:.1f} {c[1]:.1f}"
             continue
         l1, l2 = math.dist(p, c), math.dist(c, nx)
+        r = min(16, l1 / 2, l2 / 2)
         a = (c[0] - (c[0] - p[0]) * r / l1, c[1] - (c[1] - p[1]) * r / l1)
         b = (c[0] + (nx[0] - c[0]) * r / l2, c[1] + (nx[1] - c[1]) * r / l2)
         d += f"L{a[0]:.1f} {a[1]:.1f}Q{c[0]:.1f} {c[1]:.1f} {b[0]:.1f} {b[1]:.1f}"
@@ -416,7 +410,7 @@ def metro():
 
 # ---------- footer ----------
 
-def street_tile(rng, seed_x):
+def street_tile(rng):
     """A short metropolis street: a row of buildings, trees and lamps along a road with one car."""
     out = slab(-.3, 9.3, -.3, 2.5, "#d6dbe1", 4)
     out += multi([[Q(-.3, 1.5), Q(9.3, 1.5), Q(9.3, 2.2), Q(-.3, 2.2)]], "#5d646e")
@@ -433,7 +427,7 @@ def street_tile(rng, seed_x):
         else:
             out += zoned(kind, x, .2, rng.uniform(0, .5), rng)
     cars = (lambda r: car(r.choice(CAR_COLORS), True))
-    out += f'<g clip-path="url(#strip{seed_x})">' + traffic((-.6, 1.7), (9.6, 1.7), 1, 16, rng, cars) + \
+    out += '<g clip-path="url(#strip)">' + traffic((-.6, 1.7), (9.6, 1.7), 1, 16, rng, cars) + \
            traffic((9.6, 2.0), (-.6, 2.0), 1, 13, rng, cars) + '</g>'
     for x in (1.6, 4.6, 7.6):
         out += lamp(x, 2.23)
@@ -444,14 +438,13 @@ def footer():
     rng = random.Random(17)
     view(0, 0)
     s = 1.3
-    defs = ""
+    a, b, c, d = Q(-.3, -.3, 40), Q(9.3, -.3, 40), Q(9.3, 2.5, 0), Q(-.3, 2.5, 0)
+    defs = (f'<clipPath id="strip"><path d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}L{c[0]:.1f} {c[1]:.1f}'
+            f'L{d[0]:.1f} {d[1]:.1f}Z"/></clipPath>')
     tiles = ""
-    for k, (ax, ay) in enumerate(((10, 14), (622, 14))):
-        a, b, c, d = Q(-.3, -.3, 40), Q(9.3, -.3, 40), Q(9.3, 2.5, 0), Q(-.3, 2.5, 0)
-        defs += (f'<clipPath id="strip{k}"><path d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}L{c[0]:.1f} {c[1]:.1f}'
-                 f'L{d[0]:.1f} {d[1]:.1f}Z"/></clipPath>')
+    for ax, ay in ((10, 14), (622, 14)):
         tx, ty = ax - s * Q(-.3, 2.5)[0], 112 - s * Q(4.5, 2.5)[1] + ay
-        tiles += f'<g transform="translate({tx:.1f} {ty - 6:.1f}) scale({s})">{street_tile(rng, k)}</g>'
+        tiles += f'<g transform="translate({tx:.1f} {ty - 6:.1f}) scale({s})">{street_tile(rng)}</g>'
     text = (f'<text x="450" y="58" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.3" fill="{INK}">'
             f'Thanks for visiting Chunxu City</text>'
             f'<text x="450" y="82" text-anchor="middle" font-size="12.5" fill="{SUB}">The city above grows from my commits, rebuilt every day</text>')
@@ -460,7 +453,7 @@ def footer():
 
 ASSETS = {
     "banner.svg": banner,
-    "landmark-dailyjobmatch.svg": landmark_dailyjobmatch,
+    "landmark-djm.svg": landmark_dailyjobmatch,
     "landmark-commit-diorama.svg": landmark_commit_diorama,
     "landmark-isar.svg": landmark_isoform,
     "landmark-claude-skills.svg": landmark_claude_skills,
