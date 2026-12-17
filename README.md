@@ -1,13 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="An isometric downtown block with a rooftop billboard reading CHUNXU HAN and a blimp towing a Welcome to Chunxu City banner" width="100%">
+<img src="assets/banner.svg" alt="Chunxu Han, Research Assistant at DTU in Copenhagen: I turn messy biological data into answers, and build AI tools that make the work faster." width="100%">
 
-<a href="https://www.linkedin.com/in/chunxu-han/"><img src="https://img.shields.io/badge/LinkedIn-Chunxu%20Han-4a6fbd?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-<a href="mailto:chunxuhan007@gmail.com"><img src="https://img.shields.io/badge/Email-chunxuhan007%40gmail.com-4a6fbd?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
-<img src="https://img.shields.io/badge/📍-Copenhagen-7fa2d8?style=flat-square" alt="Copenhagen">
-<img src="https://img.shields.io/badge/🏛️-Technical%20University%20of%20Denmark-7fa2d8?style=flat-square" alt="Technical University of Denmark">
-
-**Research Assistant @ DTU** · I turn messy biological data into answers, and build AI tools that make the work faster.
+<a href="https://www.linkedin.com/in/chunxu-han/"><img src="assets/button-linkedin.svg" alt="LinkedIn: Chunxu Han" height="52"></a>&nbsp;&nbsp;<a href="mailto:chunxuhan007@gmail.com"><img src="assets/button-email.svg" alt="Email: chunxuhan007@gmail.com" height="52"></a>
 
 </div>
 
@@ -20,26 +15,24 @@ Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/co
 
 ## 🏢 Landmarks
 
-<table>
-<tr>
-<td width="50%"><a href="https://github.com/chunxubioinfor/DailyJobMatch"><img src="assets/landmark-dailyjobmatch.svg" alt="DailyJobMatch: LinkedIn jobs ranked against your CV every day, 207 stars"></a></td>
-<td width="50%"><a href="https://github.com/chunxubioinfor/commit-diorama"><img src="assets/landmark-commit-diorama.svg" alt="commit-diorama: the tool that builds this city from my commits"></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isoformswitchanalyzer.svg" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a></td>
-<td width="50%"><a href="https://github.com/chunxubioinfor/project-log-skill"><img src="assets/landmark-claude-skills.svg" alt="Claude Code skills: project-log, wrap-up and structured testing for research projects"></a></td>
-</tr>
-</table>
+<p align="center">
+<a href="https://github.com/chunxubioinfor/DailyJobMatch"><img src="assets/landmark-dailyjobmatch.svg" width="49%" alt="DailyJobMatch: LinkedIn jobs ranked against your CV every day, 207 stars"></a>
+<a href="https://github.com/chunxubioinfor/commit-diorama"><img src="assets/landmark-commit-diorama.svg" width="49%" alt="commit-diorama: the tool that builds this city from my commits"></a>
+</p>
+<p align="center">
+<a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isoformswitchanalyzer.svg" width="49%" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a>
+<a href="https://github.com/chunxubioinfor/project-log-skill"><img src="assets/landmark-claude-skills.svg" width="49%" alt="Claude Code skills: project-log, wrap-up and structured testing for research projects"></a>
+</p>
 
-<sub>Claude Code skills: <a href="https://github.com/chunxubioinfor/project-log-skill">project-log</a> · <a href="https://github.com/chunxubioinfor/project-wrap-up">project-wrap-up</a> · <a href="https://github.com/chunxubioinfor/structured-testing">structured-testing</a></sub>
+<p align="center"><sub>Claude Code skills: <a href="https://github.com/chunxubioinfor/project-log-skill">project-log</a> · <a href="https://github.com/chunxubioinfor/project-wrap-up">project-wrap-up</a> · <a href="https://github.com/chunxubioinfor/structured-testing">structured-testing</a></sub></p>
 
 ## 🚇 Getting around: my tech stack
 
-<img src="assets/metro.svg" alt="A subway map of my tools. Omics line: R, Bioconductor, IsoformSwitchAnalyzeR, Nextflow, Snakemake. Data line: Python, SQL, Jupyter, Perl. Infra line: Bash, Linux, Docker, Git, GitHub Actions. AI line: LLMs, n8n, Claude Code." width="100%">
+<img src="assets/metro.svg" alt="A subway map of my tools. Omics line: R, Bioconductor, IsoformSwitchAnalyzeR, Nextflow, Snakemake. Proteomics line: quantms, Sage, Comet, MaxQuant, Percolator, OpenMS. Data line: Python, SQL, Jupyter, Perl. Infra and HPC line: Bash, Linux, SLURM, Apptainer, Docker, Git, GitHub Actions. AI line: LLMs, n8n, Claude Code." width="100%">
 
 ## 🚧 Under construction
 
-- 🧬 **Isoform-level proteomics & transcriptomics**: methods and benchmarking around [IsoformSwitchAnalyzeR](https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR)
+- 🧬 **Isoform-level proteomics & transcriptomics**: quantification pipelines and benchmarking with the [Isoform Analysis Group](https://github.com/IsoformAnalysisGroup), around [IsoformSwitchAnalyzeR](https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR)
 - 🏗️ **New districts for [commit-diorama](https://github.com/chunxubioinfor/commit-diorama)**: night skylines for dark mode are next
 - 🤖 **AI agents for research**: Claude Code skills that keep projects logged, tested and ready to hand over
 

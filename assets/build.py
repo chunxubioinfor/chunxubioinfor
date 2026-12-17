@@ -5,7 +5,6 @@ Usage: python3 assets/build.py   (writes the SVGs next to this file)
 Needs commit-diorama: `pip install git+https://github.com/chunxubioinfor/commit-diorama`,
 or a checkout next to this repository (../commit-diorama).
 """
-import datetime
 import math
 import os
 import random
@@ -69,11 +68,11 @@ def sky(rng, w, n, ys, scale=.8):
 
 
 def banner():
-    """A calm name card: the name, a welcome line and a quiet flat skyline along the bottom."""
+    """A calm name card: a welcome kicker, the name, role and one-liner, and a quiet flat skyline along the bottom."""
     rng = random.Random(3)
-    w, h = 900, 220
+    w, h = 900, 260
     skyline = ""
-    for color, base, tall, gap in (("#dce8f6", 34, 52, 2), ("#c9dbf0", 16, 32, 4)):
+    for color, base, tall, gap in (("#dce8f6", 30, 50, 2), ("#c9dbf0", 14, 30, 4)):
         x = -10
         while x < w + 10:
             bw = rng.randint(16, 42)
@@ -83,16 +82,41 @@ def banner():
             if color == "#c9dbf0" and bw > 30 and rng.random() < .3:  # a few stepped roofs
                 skyline += f'<rect x="{x + bw / 4:.0f}" y="{h - bh - 7:.0f}" width="{bw / 2:.0f}" height="8" fill="{color}"/>'
             x += bw + gap
-    # one tall tower with a slowly blinking light, the only motion on the card
-    tx = 742
+    # one tall tower with a slowly blinking light, the only motion on the card; right of the text block
+    tx = 818
     skyline += (f'<rect x="{tx}" y="{h - 70}" width="22" height="70" fill="#c9dbf0"/>'
                 f'<path d="M{tx + 11} {h - 70}v-14" stroke="#c9dbf0" stroke-width="2"/>'
                 f'<circle cx="{tx + 11}" cy="{h - 85}" r="2.2" fill="#f87171">{blink(3.0, 0, .25)}</circle>')
-    text = (f'<text x="{w / 2}" y="104" text-anchor="middle" font-size="58" font-weight="800" letter-spacing="-1.5" '
+    text = (f'<text x="{w / 2}" y="56" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="3" '
+            f'fill="{ACCENT}" fill-opacity=".8">WELCOME TO MY CITY</text>'
+            f'<text x="{w / 2}" y="114" text-anchor="middle" font-size="56" font-weight="800" letter-spacing="-1.5" '
             f'fill="{INK}">Chunxu Han</text>'
-            f'<text x="{w / 2}" y="140" text-anchor="middle" font-size="17" font-weight="600" letter-spacing=".4" '
-            f'fill="{ACCENT}">Welcome to my city</text>')
+            f'<text x="{w / 2}" y="148" text-anchor="middle" font-size="16.5" font-weight="600" letter-spacing=".3" '
+            f'fill="{ACCENT}">Research Assistant @ DTU · Copenhagen</text>'
+            f'<text x="{w / 2}" y="178" text-anchor="middle" font-size="15.5" fill="{SUB}">'
+            f'I turn messy biological data into answers, and build AI tools that make the work faster.</text>')
     return frame(w, h, skyline + text)
+
+
+# ---------- contact buttons ----------
+
+LINKEDIN_ICON = ('<rect width="26" height="26" rx="6" fill="#4a6fbd"/>'
+                 '<rect x="5.6" y="10.4" width="3.3" height="9.8" fill="#fff"/><circle cx="7.25" cy="6.9" r="2" fill="#fff"/>'
+                 '<path d="M11.6 20.2V10.4h3.1v1.4c.7-1.1 1.8-1.7 3.2-1.7 2.4 0 3.6 1.5 3.6 4.2v5.9h-3.2v-5.4'
+                 'c0-1.3-.5-2-1.6-2s-1.9.8-1.9 2.1v5.3z" fill="#fff"/>')
+EMAIL_ICON = ('<rect width="26" height="26" rx="6" fill="#4a6fbd"/>'
+              '<rect x="5" y="7.5" width="16" height="11" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/>'
+              '<path d="M5.8 8.6 13 14l7.2-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>')
+
+
+def button(label, icon, w=290, h=52):
+    """A pill button: icon plus label, centred as a group (text width estimated for the system sans)."""
+    tw = 9.3 * len(label)  # shortcut: average glyph width at 16 px, fine for these two fixed labels
+    x0 = (w - (26 + 12 + tw)) / 2
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">'
+            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{h / 2 - .5}" fill="#ffffff" stroke="#d0d7de"/>'
+            f'<g transform="translate({x0:.1f} {(h - 26) / 2})">{icon}</g>'
+            f'<text x="{x0 + 38:.1f}" y="{h / 2 + 5.6:.1f}" font-size="16" font-weight="600" fill="{INK}">{escape(label)}</text></svg>')
 
 
 # ---------- landmark cards ----------
@@ -103,7 +127,8 @@ def card440(title, tagline, scene):
     text = (f'<text x="26" y="44" font-size="24" font-weight="800" letter-spacing="-.4" fill="{INK}">{escape(title)}</text>')
     for k, part in enumerate(tagline):
         text += f'<text x="26" y="{68 + 18 * k}" font-size="13.5" fill="{SUB}">{escape(part)}</text>'
-    return frame(w, h, sky(random.Random(len(title)), w, 2, (112, 160)) + scene + text)
+    # lift the scene so its plot sits inside the card instead of running off the bottom edge
+    return frame(w, h, sky(random.Random(len(title)), w, 2, (112, 160)) + f'<g transform="translate(0 -16)">{scene}</g>' + text)
 
 
 def plot(x0, x1, y0, y1, rng, trees=()):
@@ -319,102 +344,23 @@ def landmark_claude_skills():
 
 
 # ---------- metro map ----------
-# A career map: time runs left to right, each line is a domain, each station a public repo at its first commit.
-# Stations come from metro-data.json (public repos only); refresh it with `python3 assets/build.py --refresh-metro`.
+# The tech stack as a transit diagram: one line per craft, interchanges where crafts meet.
 
-METRO_DATA = os.path.join(HERE, "metro-data.json")
-COURSERA = ["coursera_capstone", "Coursera_Data_Analysis_with_Python", "Coursera_DS", "Coursera_Python_project_for_DS", "Coursera_SQL"]
-LINES = [  # name, colour, stations as (label, repos, y, label side, bend into the station: "late" = run then 45°, "early" = 45° then run)
-    ("Omics research", "#2da44e", [
-        ("Cell–cell communication", ["CCC", "cell-cell-communication"], 140, "up"), ("scRNA doublets", ["Doublets"], 140, "up"),
-        ("PSSM motif scan", ["PSSM_projects"], 140, "up"), ("ISAR long-read", ["ISAR_long_read"], 140, "up"),
-        ("IsoformSwitchAnalyzeR", ["IsoformSwitchAnalyzeR"], 140, "up"), ("Protein isoform quant", ["pro_iso_quantify"], 140, "up"),
-        ("Hematopoiesis proteomics", ["Hema_Pro_Iso_DE"], 140, "up"), ("ISAR v2 paper", ["ISAR_v2_paper"], 140, "up"),
-        ("scBatch", ["scBatch"], 140, "up")]),
-    ("Data science", "#3b82f6", [
-        ("Coursera DS (5)", COURSERA, 245, "down"), ("SQL Mastery", ["SQL_Mastery"], 245, "above"),
-        ("DK bioinfo job market", ["Job_Bioinfo_DK"], 290, "up", "late")]),
-    ("Automation", "#e8812f", [
-        ("DailyJobMatch", ["DailyJobMatch"], 290, "left"), ("DK bioinfo job market", ["Job_Bioinfo_DK"], 290, "up"),
-        ("JobSniper", ["JobSniper"], 290, "up")]),
-    ("AI agents", "#8b5cf6", [
-        ("DailyJobMatch", ["DailyJobMatch"], 290, "left"), ("project-log", ["project-log-skill"], 355, "up", "early"),
-        ("project-wrap-up", ["project-wrap-up"], 355, "up"), ("structured-testing", ["structured-testing"], 355, "up"),
-        ("commit-diorama", ["commit-diorama"], 355, "up")]),
+METRO_LINES = [  # name, colour, stops as (station, x, y, label side, bend into this stop: "late" = run then 45°, "early" = 45° then run)
+    ("Omics", "#2da44e", [("Bash", 70, 232, "below-left"), ("R", 215, 122, "above", "early"), ("renv", 285, 122, "above"),
+                          ("Bioconductor", 372, 122, "above"), ("IsoformSwitchAnalyzeR", 495, 122, "above"),
+                          ("Nextflow", 652, 122, "below"), ("Snakemake", 770, 122, "above")]),
+    ("Proteomics", "#d6336c", [("Nextflow", 652, 122, "below"), ("quantms", 548, 56, "above", "early"), ("Sage", 474, 56, "above"),
+                               ("Comet", 402, 56, "above"), ("MaxQuant", 324, 56, "above"), ("Percolator", 240, 56, "above"),
+                               ("OpenMS", 156, 56, "above")]),
+    ("Infra & HPC", "#e8812f", [("Bash", 70, 232, "below-left"), ("Linux", 162, 232, "below"), ("SLURM", 254, 232, "below"),
+                                ("Apptainer", 348, 232, "below"), ("Docker", 444, 232, "below"), ("Git", 684, 232, "above"),
+                                ("GitHub Actions", 800, 232, "below")]),
+    ("Data", "#3b82f6", [("Perl", 70, 332, "below"), ("Jupyter", 160, 332, "below"), ("SQL", 252, 332, "below"),
+                         ("Python", 368, 332, "below")]),
+    ("AI", "#8b5cf6", [("Python", 368, 332, "below"), ("LLMs", 436, 332, "below"), ("n8n", 500, 332, "below"),
+                       ("Claude Code", 570, 332, "below"), ("Git", 684, 232, "above", "late")]),
 ]
-
-
-def refresh_metro(user="chunxubioinfor", upstream=("IsoformAnalysisGroup/IsoformSwitchAnalyzeR",)):
-    """Rewrite metro-data.json from the GitHub API: the user's public non-fork repos plus upstream contributions."""
-    import json
-    import re
-    import subprocess
-
-    def gh(*args):
-        return subprocess.run(["gh", "api", *args], capture_output=True, text=True, check=True).stdout
-
-    def history(full, author):
-        q = f"repos/{full}/commits?per_page=1" + (f"&author={user}" if author else "")
-        head, body = gh("-i", q).split("\n[", 1)
-        latest = json.loads("[" + body)
-        if not latest:
-            return None
-        m = re.search(r'page=(\d+)>; rel="last"', head)
-        n = int(m.group(1)) if m else 1  # one commit per page, so the last page number is the commit count
-        first = json.loads(gh(f"{q}&page={n}"))
-        return {"first": first[0]["commit"]["author"]["date"][:10], "last": latest[0]["commit"]["author"]["date"][:10], "commits": n}
-
-    rows = []
-    for line in gh("--paginate", f"users/{user}/repos?per_page=100&type=owner",
-                   "--jq", ".[] | select(.private | not) | select(.fork | not) | {name, language, description}").splitlines():
-        r = json.loads(line)
-        if r["name"] == user:
-            continue
-        # own repos: fall back to all commits when old ones were made under an e-mail not linked to the account
-        h = history(f"{user}/{r['name']}", True) or history(f"{user}/{r['name']}", False)
-        if h:
-            rows.append({"repo": r["name"], **h, "language": r["language"], "description": r["description"]})
-    for full in upstream:
-        r = json.loads(gh(f"repos/{full}"))
-        rows.append({"repo": r["name"], **history(full, True), "language": r["language"], "description": r["description"], "upstream": full})
-    with open(METRO_DATA, "w", encoding="utf-8") as f:
-        json.dump(sorted(rows, key=lambda d: d["first"]), f, indent=1)
-    print(f"wrote {METRO_DATA} ({len(rows)} repos)")
-
-
-def stations():
-    """label -> (first commit date, total commits); every repo in the data file must be on the map."""
-    import json
-    data = {d["repo"]: d for d in json.load(open(METRO_DATA, encoding="utf-8"))}
-    used = {r for _, _, stops in LINES for _, repos, *_ in stops for r in repos}
-    assert used == set(data), f"repos missing from the map or the data: {sorted(used ^ set(data))}"
-    return {label: (min(datetime.date.fromisoformat(data[r]["first"]) for r in repos), sum(data[r]["commits"] for r in repos))
-            for _, _, stops in LINES for label, repos, *_ in stops}
-
-
-def year_scale(info, x0, x1, gap=26, pad=6):
-    """label -> x on a piecewise year scale: each calendar year gets an equal slice and a station sits at its real
-    first-commit date, then is nudged just enough to keep neighbours on a line apart (and room for 45° bends),
-    never out of its own year's slice. Returns (x per label, first year, slice width)."""
-    first = min(d for d, _ in info.values()).year
-    width = (x1 - x0) / (max(d for d, _ in info.values()).year - first + 1)
-
-    def at(d):
-        y0 = datetime.date(d.year, 1, 1)
-        return x0 + (d.year - first + (d - y0).days / (datetime.date(d.year + 1, 1, 1) - y0).days) * width
-
-    pos = {label: at(d) for label, (d, _) in info.items()}
-    lo = {label: x0 + (d.year - first) * width + pad for label, (d, _) in info.items()}
-    hi = {label: v + width - 2 * pad for label, v in lo.items()}
-    for _ in range(3):  # interchanges sit on two lines, so let the constraints settle
-        for _, _, stops in LINES:
-            pairs = [((a[0], a[2]), (b[0], b[2])) for a, b in zip(stops, stops[1:])]
-            for (a, ya), (b, yb) in pairs:
-                pos[b] = min(max(pos[b], pos[a] + max(gap, abs(yb - ya) + 14)), hi[b])
-            for (a, ya), (b, yb) in reversed(pairs):
-                pos[a] = max(min(pos[a], pos[b] - max(gap, abs(yb - ya) + 14)), lo[a])
-    assert all(lo[k] <= v <= hi[k] for k, v in pos.items()), "a station left its year"
-    return pos, first, width
 
 
 def route(stops):
@@ -438,51 +384,37 @@ def route(stops):
 
 
 def metro():
-    w, h = 900, 440
-    info = stations()
-    xs, first_year, width = year_scale(info, 58, 790)
-    seen = {}
-    for _, _, stops in LINES:
-        for label, *_ in stops:
-            seen[label] = seen.get(label, 0) + 1
+    w, h = 900, 400
+    lines_at = {}
+    for _, _, stops in METRO_LINES:
+        for name, *_ in stops:
+            lines_at[name] = lines_at.get(name, 0) + 1
     tracks, dots, labels, drawn = [], [], [], set()
-    for name, color, stops in LINES:
-        pts = [(xs[st[0]], st[2], st[4] if len(st) > 4 else "late") for st in stops]
-        d = route(pts)
-        tracks.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')
-        for (label, _, y, side, *_), (sx, _, _) in zip(stops, pts):
-            if label in drawn:
+    for _, color, stops in METRO_LINES:
+        path = route([(x, y, rest[1] if len(rest) > 1 else "late") for _, x, y, *rest in stops])
+        tracks.append(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')
+        for name, x, y, side, *_ in stops:
+            if name in drawn:
                 continue
-            drawn.add(label)
-            commits = info[label][1]
-            if seen[label] > 1:  # interchange
-                r = 10
-                dots.append(f'<rect x="{sx - 12:.1f}" y="{y - 10}" width="24" height="20" rx="10" fill="#ffffff" stroke="{INK}" stroke-width="3.2"/>')
+            drawn.add(name)
+            hub = lines_at[name] > 1
+            if hub:
+                dots.append(f'<rect x="{x - 13}" y="{y - 10}" width="26" height="20" rx="10" fill="#ffffff" stroke="{INK}" stroke-width="3.2"/>')
             else:
-                r = min(9.5, 5 + .9 * math.log2(commits))
-                dots.append(f'<circle cx="{sx:.1f}" cy="{y}" r="{r:.1f}" fill="#ffffff" stroke="{color}" stroke-width="3"/>')
-            weight = 700 if seen[label] > 1 or commits >= 14 else 500
-            txt = f'font-size="12.5" font-weight="{weight}" fill="{INK}">{escape(label)}</text>'
-            if side == "up":
-                labels.append(f'<text transform="translate({sx + 5:.1f} {y - 16:.1f}) rotate(-45)" {txt}')
-            elif side == "down":
-                labels.append(f'<text transform="translate({sx + 5:.1f} {y + 24:.1f}) rotate(45)" {txt}')
-            elif side == "above":
-                labels.append(f'<text x="{sx:.1f}" y="{y - r - 9:.1f}" text-anchor="middle" {txt}')
-            else:  # left
-                labels.append(f'<text x="{sx - 18:.1f}" y="{y + 4.5:.1f}" text-anchor="end" {txt}')
-    years = round((790 - 58) / width)
-    axis = f'<path d="M48 400H{w - 40}" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1"/>'
-    for k in range(years + 1):  # ticks on the year boundaries, each year named in the middle of its slice
-        axis += f'<path d="M{58 + k * width:.1f} 396v8" stroke="#94a3b8" stroke-width="1"/>'
-        if k < years:
-            axis += f'<text x="{58 + (k + .5) * width:.1f}" y="421" text-anchor="middle" font-size="12" fill="{SUB}">{first_year + k}</text>'
-    legend = '<rect x="712" y="24" width="172" height="106" rx="10" fill="#ffffff" fill-opacity=".85" stroke="#d0d7de"/>'
-    for k, (name, color, _) in enumerate(LINES):
-        y = 46 + k * 22
-        legend += (f'<path d="M728 {y}h24" stroke="{color}" stroke-width="7" stroke-linecap="round"/>'
-                   f'<text x="762" y="{y + 4.5}" font-size="12.5" fill="{INK}">{name}</text>')
-    return frame(w, h, axis + "".join(tracks) + "".join(dots) + "".join(labels) + legend)
+                dots.append(f'<circle cx="{x}" cy="{y}" r="6.5" fill="#ffffff" stroke="{color}" stroke-width="3.2"/>')
+            txt = f'font-size="12.5" font-weight="{700 if hub else 500}" fill="{INK}">{escape(name)}</text>'
+            if side == "above":
+                labels.append(f'<text x="{x}" y="{y - 17}" text-anchor="middle" {txt}')
+            elif side == "below":
+                labels.append(f'<text x="{x}" y="{y + 28}" text-anchor="middle" {txt}')
+            else:  # below-left, for the corner interchange
+                labels.append(f'<text x="{x - 4}" y="{y + 30}" text-anchor="middle" {txt}')
+    legend = '<rect x="716" y="278" width="160" height="100" rx="10" fill="#ffffff" fill-opacity=".85" stroke="#d0d7de"/>'
+    for k, (name, color, _) in enumerate(METRO_LINES):
+        y = 296 + k * 17
+        legend += (f'<path d="M732 {y}h22" stroke="{color}" stroke-width="6" stroke-linecap="round"/>'
+                   f'<text x="764" y="{y + 4.3}" font-size="12" fill="{INK}">{escape(name)}</text>')
+    return frame(w, h, "".join(tracks) + "".join(dots) + "".join(labels) + legend)
 
 
 # ---------- footer ----------
@@ -514,19 +446,19 @@ def street_tile(rng, seed_x):
 def footer():
     rng = random.Random(17)
     view(0, 0)
-    s = 1.3
+    s = 1.12
     defs = ""
     tiles = ""
-    for k, (ax, ay) in enumerate(((10, 14), (622, 14))):
+    for k, (ax, ay) in enumerate(((14, 8), (736, 8))):
         a, b, c, d = Q(-.3, -.3, 40), Q(9.3, -.3, 40), Q(9.3, 2.5, 0), Q(-.3, 2.5, 0)
         defs += (f'<clipPath id="strip{k}"><path d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}L{c[0]:.1f} {c[1]:.1f}'
                  f'L{d[0]:.1f} {d[1]:.1f}Z"/></clipPath>')
-        tx, ty = ax - s * Q(-.3, 2.5)[0], 112 - s * Q(4.5, 2.5)[1] + ay
-        tiles += f'<g transform="translate({tx:.1f} {ty - 6:.1f}) scale({s})">{street_tile(rng, k)}</g>'
-    text = (f'<text x="450" y="58" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.3" fill="{INK}">'
+        tx, ty = ax - s * Q(-.3, 2.5)[0], 118 - s * Q(4.5, 2.5)[1] + ay
+        tiles += f'<g transform="translate({tx:.1f} {ty - 22:.1f}) scale({s})">{street_tile(rng, k)}</g>'
+    text = (f'<text x="450" y="64" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="-.3" fill="{INK}">'
             f'Thanks for visiting Chunxu City</text>'
-            f'<text x="450" y="82" text-anchor="middle" font-size="12.5" fill="{SUB}">The city above grows from my commits, rebuilt every day</text>')
-    return frame(900, 120, tiles + text, defs)
+            f'<text x="450" y="89" text-anchor="middle" font-size="13" fill="{SUB}">The city above grows from my commits, rebuilt every day</text>')
+    return frame(900, 140, tiles + text, defs)
 
 
 ASSETS = {
@@ -536,14 +468,14 @@ ASSETS = {
     "landmark-isoformswitchanalyzer.svg": landmark_isoform,
     "landmark-claude-skills.svg": landmark_claude_skills,
     "metro.svg": metro,
+    "button-linkedin.svg": lambda: button("LinkedIn", LINKEDIN_ICON),
+    "button-email.svg": lambda: button("chunxuhan007@gmail.com", EMAIL_ICON),
     "footer.svg": footer,
 }
 
 
 def main():
     import xml.etree.ElementTree as ET
-    if "--refresh-metro" in sys.argv:
-        refresh_metro()
     for name, make in ASSETS.items():
         svg = make()
         ET.fromstring(svg)  # well-formed, or fail loudly
