@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Chunxu Han, Research Assistant at DTU in Copenhagen: I turn messy biological data into answers, and build AI tools that make the work faster." width="100%">
+<p><img src="assets/banner.svg" alt="Chunxu Han, Research Assistant at DTU in Copenhagen: I turn messy biological data into answers, and build AI tools that make the work faster." width="100%"></p>
 
 <a href="https://www.linkedin.com/in/chunxu-han/"><img src="assets/button-linkedin.svg" alt="LinkedIn: Chunxu Han" height="52"></a>&nbsp;&nbsp;<a href="mailto:chunxuhan007@gmail.com"><img src="assets/button-email.svg" alt="Email: chunxuhan007@gmail.com" height="52"></a>
 
