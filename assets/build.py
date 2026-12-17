@@ -288,17 +288,57 @@ def landmark_isoform():
     scene += (f'<path d="M{fx:.1f} {fy:.1f}v-11" stroke="#64748b" stroke-width=".7"/>'
               f'<circle cx="{fx:.1f}" cy="{fy - 11:.1f}" r="1.2" fill="#ef4444">{blink(1.6)}</circle>')
     base = Q(1.3, .75)
-    return card_wide("IsoformSwitchAnalyzeR", ["Contributor to the R package for isoform switches", "with functional consequences"],
-                     scaled(scene, 3.5, base, (680, 176)))
+    return card440("IsoformSwitchAnalyzeR", ["Contributor · isoform switches", "with functional consequences"],
+                   scaled(scene, 2.75, base, (300, 236)))
 
 
-def card_wide(title, tagline, scene):
-    """A full-width landmark: text on the left, the building on the right."""
-    w, h = 900, 260
-    text = f'<text x="44" y="112" font-size="28" font-weight="800" letter-spacing="-.5" fill="{INK}">{escape(title)}</text>'
-    for k, part in enumerate(tagline):
-        text += f'<text x="44" y="{142 + 21 * k}" font-size="15" fill="{SUB}">{escape(part)}</text>'
-    return frame(w, h, sky(random.Random(len(title)), w, 3, (60, 120)) + scene + text)
+def smoke(x, y, z, rng):
+    sx, sy = Q(x, y, z)
+    out = ""
+    for k in range(3):
+        d = rng.uniform(3, 4)
+        out += (f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="1.4" fill="#e5e7eb" opacity="0">'
+                f'<animate attributeName="cy" values="{sy:.1f};{sy - 14:.1f}" dur="{d:.1f}s" begin="{k * d / 3:.1f}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="r" values="1.2;3.2" dur="{d:.1f}s" begin="{k * d / 3:.1f}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0;.8;0" dur="{d:.1f}s" begin="{k * d / 3:.1f}s" repeatCount="indefinite"/></circle>')
+    return out
+
+
+def workshop(x0, x1, y0, y1, wall, roof, label, rng):
+    """Small workshop with a sawtooth roof, a shop window, a signboard and a smoking chimney."""
+    hw = 9.0
+    out = box(x0, x1, y0, y1, 0, hw, faces(wall, .3, .14))
+    out += glaze([fq(x0, x1, y1, .1, .44, 1.2, 6.2)], [rq(x1, y0, y1, .2, .8, 3.4, 6.4)], "#9cc8e8", "#ffffff")
+    out += poly(fq(x0, x1, y1, .58, .82, 0, 6.4), "#7a5134")
+    teeth = 3
+    for k in range(teeth):
+        a, b = x0 + (x1 - x0) * k / teeth, x0 + (x1 - x0) * (k + 1) / teeth
+        out += poly([Q(a, y0, hw), Q(a, y1, hw), Q(b, y1, hw + 4.2), Q(b, y0, hw + 4.2)], shade(roof, .15))
+        out += poly([Q(b, y0, hw), Q(b, y1, hw), Q(b, y1, hw + 4.2)], "#cfe6f5")
+        out += poly([Q(a, y1, hw), Q(b, y1, hw), Q(b, y1, hw + 4.2)], shade(wall, -.05))
+    out += box(x1 - .35, x1 - .2, y0 + .2, y0 + .35, hw, hw + 8, faces("#a65a3e", .25, .15))
+    out += smoke(x1 - .27, y0 + .27, hw + 8, rng)
+    # signboard on a bracket over the shop front
+    sa, sb = x0 + .06, x1 - .06
+    out += box(sa, sb, y1 + .02, y1 + .1, hw - 2.4, hw + 2.2, ("#f8fafc", "#1f2937", "#111827"))
+    out += face_text((sa + sb) / 2, y1 + .1, hw - 1.15, label, 3.5, "#f8fafc", 700, "middle")
+    lx, ly = Q(sb - .1, y1 + .1, hw + 2.2)
+    out += f'<circle cx="{lx:.1f}" cy="{ly - .8:.1f}" r=".7" fill="#4ade80">{blink(1.3, rng.uniform(0, 1))}</circle>'
+    return out
+
+
+def landmark_claude_skills():
+    rng = random.Random(13)
+    view(0, 0)
+    scene = plot(-.6, 6.9, -.7, 2.1, rng, trees=[(-.3, 1.8), (6.6, -.4)])
+    scene += poly(top_quad(-.5, 6.8, 1.45, 1.85, .03), "#ece4d4")
+    for k, (label, wall, roof) in enumerate((("project-log", "#fde5d3", "#d4594a"), ("wrap-up", "#e2ecf8", "#5d7183"),
+                                              ("testing", "#e6f1df", "#4e8a5c"))):
+        x0 = k * 2.15
+        scene += workshop(x0, x0 + 1.85, 0, 1.2, wall, roof, label, rng)
+    base = Q(3.1, .7)
+    return card440("Claude Code skills", ["Research-project workflows", "for AI coding agents"],
+                   scaled(scene, 3.05, base, (292, 222)))
 
 
 # ---------- metro map ----------
@@ -423,6 +463,7 @@ ASSETS = {
     "landmark-dailyjobmatch.svg": landmark_dailyjobmatch,
     "landmark-commit-diorama.svg": landmark_commit_diorama,
     "landmark-isoformswitchanalyzer.svg": landmark_isoform,
+    "landmark-claude-skills.svg": landmark_claude_skills,
     "metro.svg": metro,
     "button-linkedin.svg": lambda: button("LinkedIn", LINKEDIN_ICON),
     "button-email.svg": lambda: button("chunxuhan007@gmail.com", EMAIL_ICON),

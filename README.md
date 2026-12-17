@@ -20,7 +20,8 @@ Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/co
 <a href="https://github.com/chunxubioinfor/commit-diorama"><img src="assets/landmark-commit-diorama.svg" width="49%" alt="commit-diorama: the tool that builds this city from my commits"></a>
 </p>
 <p align="center">
-<a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isoformswitchanalyzer.svg" width="98.6%" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a>
+<a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isoformswitchanalyzer.svg" width="49%" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a>
+<a href="https://github.com/chunxubioinfor/project-log-skill"><img src="assets/landmark-claude-skills.svg" width="49%" alt="Claude Code skills: project-log, wrap-up and structured testing for research projects"></a>
 </p>
 
 ## 🚇 Getting around: my tech stack
@@ -31,7 +32,7 @@ Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/co
 
 - 🧬 **Isoform-level proteomics & transcriptomics**: quantification pipelines and benchmarking with the [Isoform Analysis Group](https://github.com/IsoformAnalysisGroup), around [IsoformSwitchAnalyzeR](https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR)
 - 🏗️ **New districts for [commit-diorama](https://github.com/chunxubioinfor/commit-diorama)**: night skylines for dark mode are next
-- 🤖 **AI agents for research**: Claude Code skills that keep projects logged, tested and ready to hand over
+- 🤖 **AI agents for research**: Claude Code skills that keep projects logged, tested and ready to hand over: [project-log](https://github.com/chunxubioinfor/project-log-skill) · [project-wrap-up](https://github.com/chunxubioinfor/project-wrap-up) · [structured-testing](https://github.com/chunxubioinfor/structured-testing)
 
 ## 📮 City hall
 
