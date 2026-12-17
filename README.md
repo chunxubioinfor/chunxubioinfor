@@ -1,64 +1,51 @@
-# Hi 👋 I'm Chunxu
+<div align="center">
 
-<p align="left">
-  <a href="https://www.linkedin.com/in/chunxu-han/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-Chunxu%20Han-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="mailto:chunxuhan007@gmail.com">
-    <img src="https://img.shields.io/badge/Email-chunxuhan007%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-</p>
+<img src="assets/banner.svg" alt="An isometric downtown block with a rooftop billboard reading CHUNXU HAN and a blimp towing a Welcome to Chunxu City banner" width="100%">
 
-<p align="left">
-  <b>🧬 Bioinformatics & Multi-omics</b> ·  <b>🔢 Data Analysis</b>  ·  <b>🤖 AI Agent</b><br/>
-  <i>Research Assistant @ DTU</i> 
-</p>
+<a href="https://www.linkedin.com/in/chunxu-han/"><img src="https://img.shields.io/badge/LinkedIn-Chunxu%20Han-4a6fbd?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+<a href="mailto:chunxuhan007@gmail.com"><img src="https://img.shields.io/badge/Email-chunxuhan007%40gmail.com-4a6fbd?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
+<img src="https://img.shields.io/badge/📍-Copenhagen-7fa2d8?style=flat-square" alt="Copenhagen">
+<img src="https://img.shields.io/badge/🏛️-Technical%20University%20of%20Denmark-7fa2d8?style=flat-square" alt="Technical University of Denmark">
 
----
+**Research Assistant @ DTU** · I turn messy biological data into answers, and build AI tools that make the work faster.
 
-## 🔬 What I work on
-- 🧬 Isoform-level methods & benchmarking — **[ISAR v2 paper](https://github.com/chunxubioinfor/ISAR_v2_paper)** · **[IsoformSwitchAnalyzeR](https://github.com/chunxubioinfor/IsoformSwitchAnalyzeR)**
-- 🤖 Automation & job-market intelligence — **[DailyJobMatch](https://github.com/chunxubioinfor/DailyJobMatch)**
-- 🗄️ Practical data skills & SQL — **[SQL_Mastery](https://github.com/chunxubioinfor/SQL_Mastery)**
+</div>
 
----
+## 🏙️ The skyline: my last 365 days
 
-## 🛠️ Languages & Tools
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" />
-  <img src="https://img.shields.io/badge/Perl-39457E?style=for-the-badge&logo=perl&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-</p>
-
-<p align="left">
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=000000" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Nextflow-0DC09D?style=for-the-badge&logo=nextflow&logoColor=white" />
-  <img src="https://img.shields.io/badge/Snakemake-2C8EBB?style=for-the-badge&logo=snakemake&logoColor=white" />
-  
-</p>
-
-
-
----
-
-## 🏙️ My last year as a city
+Every lot is one day of my GitHub activity: parks on quiet days, houses, shops and towers on busy ones.
+Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/commit-diorama), which I made.
 
 [![My contributions as an isometric city](https://raw.githubusercontent.com/chunxubioinfor/chunxubioinfor/diorama/metropolis.svg)](https://github.com/chunxubioinfor/commit-diorama)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/chunxubioinfor/chunxubioinfor/output/github-contribution-grid-snake-dark.svg" />
-</p>
+## 🏢 Landmarks
 
----
+<table>
+<tr>
+<td width="50%"><a href="https://github.com/chunxubioinfor/DailyJobMatch"><img src="assets/landmark-dailyjobmatch.svg" alt="DailyJobMatch: LinkedIn jobs ranked against your CV every day, 207 stars"></a></td>
+<td width="50%"><a href="https://github.com/chunxubioinfor/commit-diorama"><img src="assets/landmark-commit-diorama.svg" alt="commit-diorama: the tool that builds this city from my commits"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isoformswitchanalyzer.svg" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a></td>
+<td width="50%"><a href="https://github.com/chunxubioinfor/project-log-skill"><img src="assets/landmark-claude-skills.svg" alt="Claude Code skills: project-log, wrap-up and structured testing for research projects"></a></td>
+</tr>
+</table>
 
-<p align="right">
-  <img src="https://komarev.com/ghpvc/?username=chunxubioinfor&style=for-the-badge&color=7aa2f7" />
-  <a href="https://buymeacoffee.com/chunxuhan" target="_blank">
-    <img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=000000" />
-  </a>
-</p>
+<sub>Claude Code skills: <a href="https://github.com/chunxubioinfor/project-log-skill">project-log</a> · <a href="https://github.com/chunxubioinfor/project-wrap-up">project-wrap-up</a> · <a href="https://github.com/chunxubioinfor/structured-testing">structured-testing</a></sub>
+
+## 🚇 Getting around: my tech stack
+
+<img src="assets/metro.svg" alt="A subway map of my tools. Omics line: R, Bioconductor, IsoformSwitchAnalyzeR, Nextflow, Snakemake. Data line: Python, SQL, Jupyter, Perl. Infra line: Bash, Linux, Docker, Git, GitHub Actions. AI line: LLMs, n8n, Claude Code." width="100%">
+
+## 🚧 Under construction
+
+- 🧬 **Isoform-level proteomics & transcriptomics**: methods and benchmarking around [IsoformSwitchAnalyzeR](https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR)
+- 🏗️ **New districts for [commit-diorama](https://github.com/chunxubioinfor/commit-diorama)**: night skylines for dark mode are next
+- 🤖 **AI agents for research**: Claude Code skills that keep projects logged, tested and ready to hand over
+
+## 📮 City hall
+
+Happy to talk bioinformatics, data and AI tooling: reach me on [LinkedIn](https://www.linkedin.com/in/chunxu-han/) or by [email](mailto:chunxuhan007@gmail.com).
+Like the city? ⭐ [commit-diorama](https://github.com/chunxubioinfor/commit-diorama) or grab me a [coffee at the corner café ☕](https://buymeacoffee.com/chunxuhan).
+
+<img src="assets/footer.svg" alt="A street with a car driving past: thanks for visiting Chunxu City" width="100%">
