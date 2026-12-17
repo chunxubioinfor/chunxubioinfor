@@ -68,9 +68,9 @@ def sky(rng, w, n, ys, scale=.8):
 
 
 def banner():
-    """A calm name card: a welcome kicker, the name, role and one-liner, and a quiet flat skyline along the bottom."""
+    """A calm name card: a welcome kicker, the name and role, and a quiet flat skyline along the bottom."""
     rng = random.Random(3)
-    w, h = 900, 260
+    w, h = 900, 220
     skyline = ""
     for color, base, tall, gap in (("#dce8f6", 30, 50, 2), ("#c9dbf0", 14, 30, 4)):
         x = -10
@@ -87,14 +87,12 @@ def banner():
     skyline += (f'<rect x="{tx}" y="{h - 70}" width="22" height="70" fill="#c9dbf0"/>'
                 f'<path d="M{tx + 11} {h - 70}v-14" stroke="#c9dbf0" stroke-width="2"/>'
                 f'<circle cx="{tx + 11}" cy="{h - 85}" r="2.2" fill="#f87171">{blink(3.0, 0, .25)}</circle>')
-    text = (f'<text x="{w / 2}" y="56" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="3" '
+    text = (f'<text x="{w / 2}" y="58" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="3" '
             f'fill="{ACCENT}" fill-opacity=".8">WELCOME TO MY CITY</text>'
-            f'<text x="{w / 2}" y="114" text-anchor="middle" font-size="56" font-weight="800" letter-spacing="-1.5" '
+            f'<text x="{w / 2}" y="118" text-anchor="middle" font-size="56" font-weight="800" letter-spacing="-1.5" '
             f'fill="{INK}">Chunxu Han</text>'
-            f'<text x="{w / 2}" y="148" text-anchor="middle" font-size="16.5" font-weight="600" letter-spacing=".3" '
-            f'fill="{ACCENT}">Research Assistant @ DTU · Copenhagen</text>'
-            f'<text x="{w / 2}" y="178" text-anchor="middle" font-size="15.5" fill="{SUB}">'
-            f'I turn messy biological data into answers, and build AI tools that make the work faster.</text>')
+            f'<text x="{w / 2}" y="152" text-anchor="middle" font-size="16.5" font-weight="600" letter-spacing=".3" '
+            f'fill="{ACCENT}">Research Assistant @ DTU · Copenhagen</text>')
     return frame(w, h, skyline + text)
 
 
@@ -109,14 +107,14 @@ EMAIL_ICON = ('<rect width="26" height="26" rx="6" fill="#4a6fbd"/>'
               '<path d="M5.8 8.6 13 14l7.2-5.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>')
 
 
-def button(label, icon, w=290, h=52):
-    """A pill button: icon plus label, centred as a group (text width estimated for the system sans)."""
-    tw = 9.3 * len(label)  # shortcut: average glyph width at 16 px, fine for these two fixed labels
-    x0 = (w - (26 + 12 + tw)) / 2
+def button(label, icon, h=36):
+    """A small pale-blue pill in the banner's palette: icon plus label, sized to the label."""
+    tw = 7.9 * len(label)  # shortcut: average glyph width at 14 px semibold, fine for these two fixed labels
+    w = round(16 + 20 + 8 + tw + 18)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">'
-            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{h / 2 - .5}" fill="#ffffff" stroke="#d0d7de"/>'
-            f'<g transform="translate({x0:.1f} {(h - 26) / 2})">{icon}</g>'
-            f'<text x="{x0 + 38:.1f}" y="{h / 2 + 5.6:.1f}" font-size="16" font-weight="600" fill="{INK}">{escape(label)}</text></svg>')
+            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{h / 2 - .5}" fill="#eef4fc" stroke="#c9dbf0"/>'
+            f'<g transform="translate(16 {(h - 20) / 2}) scale({20 / 26:.4f})">{icon}</g>'
+            f'<text x="44" y="{h / 2 + 4.9:.1f}" font-size="14" font-weight="600" fill="{ACCENT}">{escape(label)}</text></svg>')
 
 
 # ---------- landmark cards ----------
@@ -290,57 +288,17 @@ def landmark_isoform():
     scene += (f'<path d="M{fx:.1f} {fy:.1f}v-11" stroke="#64748b" stroke-width=".7"/>'
               f'<circle cx="{fx:.1f}" cy="{fy - 11:.1f}" r="1.2" fill="#ef4444">{blink(1.6)}</circle>')
     base = Q(1.3, .75)
-    return card440("IsoformSwitchAnalyzeR", ["Contributor · isoform switches", "with functional consequences"],
-                   scaled(scene, 2.75, base, (300, 236)))
+    return card_wide("IsoformSwitchAnalyzeR", ["Contributor to the R package for isoform switches", "with functional consequences"],
+                     scaled(scene, 3.5, base, (680, 176)))
 
 
-def smoke(x, y, z, rng):
-    sx, sy = Q(x, y, z)
-    out = ""
-    for k in range(3):
-        d = rng.uniform(3, 4)
-        out += (f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="1.4" fill="#e5e7eb" opacity="0">'
-                f'<animate attributeName="cy" values="{sy:.1f};{sy - 14:.1f}" dur="{d:.1f}s" begin="{k * d / 3:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="r" values="1.2;3.2" dur="{d:.1f}s" begin="{k * d / 3:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values="0;.8;0" dur="{d:.1f}s" begin="{k * d / 3:.1f}s" repeatCount="indefinite"/></circle>')
-    return out
-
-
-def workshop(x0, x1, y0, y1, wall, roof, label, rng):
-    """Small workshop with a sawtooth roof, a shop window, a signboard and a smoking chimney."""
-    hw = 9.0
-    out = box(x0, x1, y0, y1, 0, hw, faces(wall, .3, .14))
-    out += glaze([fq(x0, x1, y1, .1, .44, 1.2, 6.2)], [rq(x1, y0, y1, .2, .8, 3.4, 6.4)], "#9cc8e8", "#ffffff")
-    out += poly(fq(x0, x1, y1, .58, .82, 0, 6.4), "#7a5134")
-    teeth = 3
-    for k in range(teeth):
-        a, b = x0 + (x1 - x0) * k / teeth, x0 + (x1 - x0) * (k + 1) / teeth
-        out += poly([Q(a, y0, hw), Q(a, y1, hw), Q(b, y1, hw + 4.2), Q(b, y0, hw + 4.2)], shade(roof, .15))
-        out += poly([Q(b, y0, hw), Q(b, y1, hw), Q(b, y1, hw + 4.2)], "#cfe6f5")
-        out += poly([Q(a, y1, hw), Q(b, y1, hw), Q(b, y1, hw + 4.2)], shade(wall, -.05))
-    out += box(x1 - .35, x1 - .2, y0 + .2, y0 + .35, hw, hw + 8, faces("#a65a3e", .25, .15))
-    out += smoke(x1 - .27, y0 + .27, hw + 8, rng)
-    # signboard on a bracket over the shop front
-    sa, sb = x0 + .06, x1 - .06
-    out += box(sa, sb, y1 + .02, y1 + .1, hw - 2.4, hw + 2.2, ("#f8fafc", "#1f2937", "#111827"))
-    out += face_text((sa + sb) / 2, y1 + .1, hw - 1.15, label, 3.5, "#f8fafc", 700, "middle")
-    lx, ly = Q(sb - .1, y1 + .1, hw + 2.2)
-    out += f'<circle cx="{lx:.1f}" cy="{ly - .8:.1f}" r=".7" fill="#4ade80">{blink(1.3, rng.uniform(0, 1))}</circle>'
-    return out
-
-
-def landmark_claude_skills():
-    rng = random.Random(13)
-    view(0, 0)
-    scene = plot(-.6, 6.9, -.7, 2.1, rng, trees=[(-.3, 1.8), (6.6, -.4)])
-    scene += poly(top_quad(-.5, 6.8, 1.45, 1.85, .03), "#ece4d4")
-    for k, (label, wall, roof) in enumerate((("project-log", "#fde5d3", "#d4594a"), ("wrap-up", "#e2ecf8", "#5d7183"),
-                                              ("testing", "#e6f1df", "#4e8a5c"))):
-        x0 = k * 2.15
-        scene += workshop(x0, x0 + 1.85, 0, 1.2, wall, roof, label, rng)
-    base = Q(3.1, .7)
-    return card440("Claude Code skills", ["Research-project workflows", "for AI coding agents"],
-                   scaled(scene, 3.05, base, (292, 222)))
+def card_wide(title, tagline, scene):
+    """A full-width landmark: text on the left, the building on the right."""
+    w, h = 900, 260
+    text = f'<text x="44" y="112" font-size="28" font-weight="800" letter-spacing="-.5" fill="{INK}">{escape(title)}</text>'
+    for k, part in enumerate(tagline):
+        text += f'<text x="44" y="{142 + 21 * k}" font-size="15" fill="{SUB}">{escape(part)}</text>'
+    return frame(w, h, sky(random.Random(len(title)), w, 3, (60, 120)) + scene + text)
 
 
 # ---------- metro map ----------
@@ -350,9 +308,8 @@ METRO_LINES = [  # name, colour, stops as (station, x, y, label side, bend into 
     ("Omics", "#2da44e", [("Bash", 70, 232, "below-left"), ("R", 215, 122, "above", "early"), ("renv", 285, 122, "above"),
                           ("Bioconductor", 372, 122, "above"), ("IsoformSwitchAnalyzeR", 495, 122, "above"),
                           ("Nextflow", 652, 122, "below"), ("Snakemake", 770, 122, "above")]),
-    ("Proteomics", "#d6336c", [("Nextflow", 652, 122, "below"), ("quantms", 548, 56, "above", "early"), ("Sage", 474, 56, "above"),
-                               ("Comet", 402, 56, "above"), ("MaxQuant", 324, 56, "above"), ("Percolator", 240, 56, "above"),
-                               ("OpenMS", 156, 56, "above")]),
+    ("Proteomics", "#d6336c", [("Nextflow", 652, 122, "below"), ("quantms", 560, 56, "above", "early"),
+                               ("IsoBayes", 440, 56, "above")]),
     ("Infra & HPC", "#e8812f", [("Bash", 70, 232, "below-left"), ("Linux", 162, 232, "below"), ("SLURM", 254, 232, "below"),
                                 ("Apptainer", 348, 232, "below"), ("Docker", 444, 232, "below"), ("Git", 684, 232, "above"),
                                 ("GitHub Actions", 800, 232, "below")]),
@@ -466,7 +423,6 @@ ASSETS = {
     "landmark-dailyjobmatch.svg": landmark_dailyjobmatch,
     "landmark-commit-diorama.svg": landmark_commit_diorama,
     "landmark-isoformswitchanalyzer.svg": landmark_isoform,
-    "landmark-claude-skills.svg": landmark_claude_skills,
     "metro.svg": metro,
     "button-linkedin.svg": lambda: button("LinkedIn", LINKEDIN_ICON),
     "button-email.svg": lambda: button("chunxuhan007@gmail.com", EMAIL_ICON),

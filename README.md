@@ -1,8 +1,8 @@
 <div align="center">
 
-<p><img src="assets/banner.svg" alt="Chunxu Han, Research Assistant at DTU in Copenhagen: I turn messy biological data into answers, and build AI tools that make the work faster." width="100%"></p>
+<p><img src="assets/banner.svg" alt="Welcome to my city: Chunxu Han, Research Assistant at DTU, Copenhagen" width="100%"></p>
 
-<a href="https://www.linkedin.com/in/chunxu-han/"><img src="assets/button-linkedin.svg" alt="LinkedIn: Chunxu Han" height="52"></a>&nbsp;&nbsp;<a href="mailto:chunxuhan007@gmail.com"><img src="assets/button-email.svg" alt="Email: chunxuhan007@gmail.com" height="52"></a>
+<a href="https://www.linkedin.com/in/chunxu-han/"><img src="assets/button-linkedin.svg" alt="LinkedIn: Chunxu Han" height="36"></a>&nbsp;&nbsp;<a href="mailto:chunxuhan007@gmail.com"><img src="assets/button-email.svg" alt="Email: chunxuhan007@gmail.com" height="36"></a>
 
 </div>
 
@@ -20,15 +20,12 @@ Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/co
 <a href="https://github.com/chunxubioinfor/commit-diorama"><img src="assets/landmark-commit-diorama.svg" width="49%" alt="commit-diorama: the tool that builds this city from my commits"></a>
 </p>
 <p align="center">
-<a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isoformswitchanalyzer.svg" width="49%" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a>
-<a href="https://github.com/chunxubioinfor/project-log-skill"><img src="assets/landmark-claude-skills.svg" width="49%" alt="Claude Code skills: project-log, wrap-up and structured testing for research projects"></a>
+<a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isoformswitchanalyzer.svg" width="98.6%" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a>
 </p>
-
-<p align="center"><sub>Claude Code skills: <a href="https://github.com/chunxubioinfor/project-log-skill">project-log</a> · <a href="https://github.com/chunxubioinfor/project-wrap-up">project-wrap-up</a> · <a href="https://github.com/chunxubioinfor/structured-testing">structured-testing</a></sub></p>
 
 ## 🚇 Getting around: my tech stack
 
-<img src="assets/metro.svg" alt="A subway map of my tools. Omics line: R, Bioconductor, IsoformSwitchAnalyzeR, Nextflow, Snakemake. Proteomics line: quantms, Sage, Comet, MaxQuant, Percolator, OpenMS. Data line: Python, SQL, Jupyter, Perl. Infra and HPC line: Bash, Linux, SLURM, Apptainer, Docker, Git, GitHub Actions. AI line: LLMs, n8n, Claude Code." width="100%">
+<img src="assets/metro.svg" alt="A subway map of my tools. Omics line: R, renv, Bioconductor, IsoformSwitchAnalyzeR, Nextflow, Snakemake. Proteomics line: quantms, IsoBayes. Data line: Python, SQL, Jupyter, Perl. Infra and HPC line: Bash, Linux, SLURM, Apptainer, Docker, Git, GitHub Actions. AI line: LLMs, n8n, Claude Code." width="100%">
 
 ## 🚧 Under construction
 
