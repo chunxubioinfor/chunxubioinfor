@@ -20,7 +20,7 @@ Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/co
 <a href="https://github.com/chunxubioinfor/commit-diorama"><img src="assets/landmark-commit-diorama.svg" width="49%" alt="commit-diorama: the tool that builds this city from my commits"></a>
 </p>
 <p align="center">
-<a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isoformswitchanalyzer.svg" width="49%" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a>
+<a href="https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR"><img src="assets/landmark-isar.svg" width="49%" alt="IsoformSwitchAnalyzeR: contributor to the R package for isoform switches with functional consequences"></a>
 <a href="https://github.com/chunxubioinfor/project-log-skill"><img src="assets/landmark-claude-skills.svg" width="49%" alt="Claude Code skills: project-log, wrap-up and structured testing for research projects"></a>
 </p>
 

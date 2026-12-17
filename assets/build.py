@@ -462,7 +462,7 @@ ASSETS = {
     "banner.svg": banner,
     "landmark-dailyjobmatch.svg": landmark_dailyjobmatch,
     "landmark-commit-diorama.svg": landmark_commit_diorama,
-    "landmark-isoformswitchanalyzer.svg": landmark_isoform,
+    "landmark-isar.svg": landmark_isoform,
     "landmark-claude-skills.svg": landmark_claude_skills,
     "metro.svg": metro,
     "button-linkedin.svg": lambda: button("LinkedIn", LINKEDIN_ICON),
