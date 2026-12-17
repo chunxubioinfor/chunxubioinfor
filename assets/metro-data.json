@@ -1,0 +1,187 @@
+[
+ {
+  "repo": "CCC",
+  "first": "2022-08-30",
+  "last": "2023-06-27",
+  "commits": 69,
+  "language": "R",
+  "description": null
+ },
+ {
+  "repo": "Doublets",
+  "first": "2022-09-07",
+  "last": "2022-12-08",
+  "commits": 21,
+  "language": "R",
+  "description": null
+ },
+ {
+  "repo": "PSSM_projects",
+  "first": "2022-11-04",
+  "last": "2022-11-04",
+  "commits": 5,
+  "language": "Python",
+  "description": "Here, our project aims to apply the given PSSM derived from TRANSFAC, which is a commercial database on TFBS, PWMs, and regulated genes in eukaryotes, to search for the matching motifs in the DNA sequences."
+ },
+ {
+  "repo": "cell-cell-communication",
+  "first": "2023-06-30",
+  "last": "2023-07-07",
+  "commits": 5,
+  "language": "R",
+  "description": null
+ },
+ {
+  "repo": "Coursera_DS",
+  "first": "2023-07-16",
+  "last": "2023-07-16",
+  "commits": 4,
+  "language": "Jupyter Notebook",
+  "description": "Final Project of a coursera online course named Tools for Data Science, provided by IBM"
+ },
+ {
+  "repo": "Coursera_Python_project_for_DS",
+  "first": "2023-07-21",
+  "last": "2023-07-21",
+  "commits": 4,
+  "language": "Jupyter Notebook",
+  "description": null
+ },
+ {
+  "repo": "Coursera_SQL",
+  "first": "2023-07-28",
+  "last": "2023-07-30",
+  "commits": 3,
+  "language": "Jupyter Notebook",
+  "description": "SQL_Final_Project_peer_reviewed"
+ },
+ {
+  "repo": "Coursera_Data_Analysis_with_Python",
+  "first": "2023-07-30",
+  "last": "2023-07-30",
+  "commits": 2,
+  "language": "Jupyter Notebook",
+  "description": "House Sales in King County, USA"
+ },
+ {
+  "repo": "coursera_capstone",
+  "first": "2023-08-10",
+  "last": "2023-08-10",
+  "commits": 3,
+  "language": "Jupyter Notebook",
+  "description": null
+ },
+ {
+  "repo": "ISAR_long_read",
+  "first": "2023-09-19",
+  "last": "2023-09-19",
+  "commits": 1,
+  "language": null,
+  "description": "Apply IsoformSwitchAnalyzeR on long read sequencing data"
+ },
+ {
+  "repo": "IsoformSwitchAnalyzeR",
+  "first": "2023-11-21",
+  "last": "2026-11-22",
+  "commits": 14,
+  "language": "R",
+  "description": "An R package to identify, annotate and visualize isoform switches with functional consequences",
+  "upstream": "IsoformAnalysisGroup/IsoformSwitchAnalyzeR"
+ },
+ {
+  "repo": "pro_iso_quantify",
+  "first": "2023-12-30",
+  "last": "2024-01-01",
+  "commits": 2,
+  "language": "R",
+  "description": null
+ },
+ {
+  "repo": "Hema_Pro_Iso_DE",
+  "first": "2024-04-17",
+  "last": "2024-04-22",
+  "commits": 6,
+  "language": "R",
+  "description": "Proteomics isoform hemapoetic system collaboration "
+ },
+ {
+  "repo": "ISAR_v2_paper",
+  "first": "2025-08-19",
+  "last": "2025-09-14",
+  "commits": 11,
+  "language": "R",
+  "description": null
+ },
+ {
+  "repo": "DailyJobMatch",
+  "first": "2025-11-24",
+  "last": "2025-11-27",
+  "commits": 22,
+  "language": null,
+  "description": "An n8n-powered workflow that scrapes new LinkedIn jobs, compares them to your CV with an LLM, ranks them by fit, and emails you a daily digest of the best matches."
+ },
+ {
+  "repo": "SQL_Mastery",
+  "first": "2025-12-17",
+  "last": "2025-12-27",
+  "commits": 6,
+  "language": null,
+  "description": "SQL couse "
+ },
+ {
+  "repo": "scBatch",
+  "first": "2026-02-12",
+  "last": "2026-02-12",
+  "commits": 3,
+  "language": "Python",
+  "description": null
+ },
+ {
+  "repo": "Job_Bioinfo_DK",
+  "first": "2026-03-17",
+  "last": "2026-03-21",
+  "commits": 4,
+  "language": "Jupyter Notebook",
+  "description": "The landscape of bioinformatics jobs in denmark"
+ },
+ {
+  "repo": "JobSniper",
+  "first": "2026-04-07",
+  "last": "2026-04-07",
+  "commits": 3,
+  "language": "Python",
+  "description": null
+ },
+ {
+  "repo": "project-log-skill",
+  "first": "2026-10-26",
+  "last": "2026-11-24",
+  "commits": 9,
+  "language": "Python",
+  "description": "A Claude Code skill that keeps an append-only research log while you work and builds one interactive HTML page."
+ },
+ {
+  "repo": "project-wrap-up",
+  "first": "2026-11-29",
+  "last": "2026-12-07",
+  "commits": 4,
+  "language": "Python",
+  "description": "Claude Code skill: close out a research or code project step by step and write a hand-off document (WRAP-UP.md + offline HTML)"
+ },
+ {
+  "repo": "structured-testing",
+  "first": "2026-12-11",
+  "last": "2026-12-11",
+  "commits": 1,
+  "language": "Python",
+  "description": "Claude Code skill: test research code and analysis results in a fixed order (plan, write, run, report) with a pass/fail report"
+ },
+ {
+  "repo": "commit-diorama",
+  "first": "2026-12-16",
+  "last": "2026-12-16",
+  "commits": 4,
+  "language": "Python",
+  "description": "Your GitHub contribution calendar as an animated isometric diorama: five cities and five four-season islands. A GitHub Action with zero dependencies."
+ }
+]

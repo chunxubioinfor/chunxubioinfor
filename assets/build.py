@@ -5,6 +5,7 @@ Usage: python3 assets/build.py   (writes the SVGs next to this file)
 Needs commit-diorama: `pip install git+https://github.com/chunxubioinfor/commit-diorama`,
 or a checkout next to this repository (../commit-diorama).
 """
+import datetime
 import math
 import os
 import random
@@ -17,13 +18,12 @@ try:
 except ImportError:
     sys.path.insert(0, os.path.join(HERE, "..", "..", "commit-diorama"))
 
-from commit_diorama.engine import FONT, clouds, compact, faces, mix, shade  # noqa: E402
+from commit_diorama.engine import FONT, clouds, compact, faces, shade  # noqa: E402
 from commit_diorama.themes.city import common  # noqa: E402
 from commit_diorama.themes.city.common import (  # noqa: E402
-    AW, CAR_COLORS, D, GLASS, GREENS, Q, box, car, fq, glaze, house, lamp, line, multi, park, poly, rq,
-    tile, top_quad, tower, traffic, tree, windows)
+    CAR_COLORS, D, GLASS, GREENS, Q, box, car, fq, glaze, lamp, line, multi, poly, rq, tile, top_quad, tower, traffic, tree, windows)
 from commit_diorama.themes.city.construction import construction_site  # noqa: E402
-from commit_diorama.themes.city.metropolis import AWNINGS, midrise, shop, zoned  # noqa: E402
+from commit_diorama.themes.city.metropolis import zoned  # noqa: E402
 
 ACCENT, INK, SUB = "#4a6fbd", "#1f2937", "#57606a"
 SKY = ("#d5eafb", "#f7fbff")
@@ -63,120 +63,47 @@ def slab(x0, x1, y0, y1, top="#d6dbe1", depth=6):
 
 # ---------- banner ----------
 
-def billboard(x0, x1, y, z0, z1, legs_from):
-    """Rooftop billboard on a steel truss: the name on a white panel, a lit ticker underneath, marquee bulbs."""
-    out = ""
-    for lx in (x0 + 1, (x0 + x1) / 2, x1 - 1):
-        out += box(lx - .06, lx + .06, y - .06, y + .06, legs_from, z0, faces("#4b5563", .3, .2))
-        out += line(Q(lx - .9, y, legs_from + 2), Q(lx + .9, y, z0 - 2), "#6b7280", .8)
-    zt = z0 + 12  # lit ticker below the panel
-    out += box(x0, x1, y - .12, y + .12, z0, zt, ("#374151", "#1f2937", "#111827"))
-    out += box(x0 - .1, x1 + .1, y - .16, y + .16, zt, z1, ("#e5e7eb", "#374151", "#1f2937"))
-    out += poly(fq(x0 - .1, x1 + .1, y + .16, .02, .98, zt + 1.1, z1 - 1.1), "#fbfdff")
-    out += poly(fq(x0 - .1, x1 + .1, y + .16, .02, .98, zt + 1.1, zt + 2.3), ACCENT)
-    cx = (x0 + x1) / 2
-    out += face_text(cx, y + .16, zt + 8, "CHUNXU HAN", 19.5, INK, 800, "middle", 1.6)
-    out += face_text(cx, y + .12, z0 + 3.3, "Bioinformatics · Multi-omics · AI agents", 6.9, "#fde68a", 600, "middle", .3)
-    bulbs = []
-    for k in range(int((x1 - x0) / .5) + 1):
-        bx, by = Q(x0 - .05 + k * .5, y + .16, z1 + .1)
-        bulbs.append(f'<circle cx="{bx:.1f}" cy="{by:.1f}" r=".9" fill="#fde047">{blink(1.2, -.6 * (k % 2), .25)}</circle>')
-    for lx in (x0 + 2.2, cx, x1 - 2.2):  # spotlights on arms, washing the panel with light
-        a, b = Q(lx, y + .16, z1 + .2), Q(lx, y + 1.1, z1 + 4)
-        c1, c2 = Q(lx - 1.5, y + .17, zt + 4), Q(lx + 1.5, y + .17, zt + 4)
-        out += (line(a, b, "#4b5563", .9) + f'<path d="M{b[0]:.1f} {b[1]:.1f}L{c1[0]:.1f} {c1[1]:.1f}L{c2[0]:.1f} {c2[1]:.1f}Z" '
-                f'fill="#fff7cc" opacity=".22"/><circle cx="{b[0]:.1f}" cy="{b[1]:.1f}" r="1.3" fill="#fde68a"/>')
-    return out + "".join(bulbs)
-
-
 def sky(rng, w, n, ys, scale=.8):
     """Clouds drifting across a card of width w (engine.clouds assumes the 900 px card)."""
     return clouds(rng, n, ys, scale).replace(";980 ", f";{w + 80} ")
 
 
-def blimp(x, y):
-    """Small airship towing a welcome banner; it drifts across the sky."""
-    body = (f'<path d="M{x - 6:.0f} {y + 3:.0f}h-46" stroke="#94a3b8" stroke-width=".8"/>'
-            f'<rect x="{x - 186:.0f}" y="{y - 6:.0f}" width="140" height="17" rx="3" fill="#ffffff" stroke="#cbd5e1"/>'
-            f'<text x="{x - 116:.0f}" y="{y + 6.2:.0f}" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1" fill="{ACCENT}">WELCOME TO CHUNXU CITY</text>'
-            f'<path d="M{x + 2:.0f} {y - 2:.0f}l-10 -9h8l9 8zM{x + 2:.0f} {y + 8:.0f}l-10 9h8l9 -8z" fill="{shade(ACCENT, -.1)}"/>'
-            f'<ellipse cx="{x + 30:.0f}" cy="{y + 3:.0f}" rx="32" ry="12" fill="#e8edf3"/>'
-            f'<ellipse cx="{x + 33:.0f}" cy="{y - 1:.0f}" rx="24" ry="6" fill="#ffffff" opacity=".8"/>'
-            f'<path d="M{x + 6:.0f} {y + 5:.0f}h52" stroke="{ACCENT}" stroke-width="2.4"/>'
-            f'<rect x="{x + 22:.0f}" y="{y + 14:.0f}" width="15" height="5" rx="2" fill="#475569"/>'
-            f'<circle cx="{x + 61:.0f}" cy="{y + 3:.0f}" r="1.4" fill="#ef4444">{blink(1.4)}</circle>')
-    return (f'<g><animateTransform attributeName="transform" type="translate" values="420 0;-520 0" dur="70s" '
-            f'begin="-30s" repeatCount="indefinite"/>{body}</g>')
-
-
 def banner():
-    rng = random.Random(7)
-    s = 1.45
-    view(0, 0)
-    n, center = 34, 15.0
-    X = n + .5 * (n // 4)
-    wxs = [i + .5 * (i // 4) for i in range(n)]
-    bx0, bx1 = center - 6.6, center + 6.6  # billboard span (world x)
-    ground = [slab(-.4, X + .4, -.4, 7 + AW + .4)]
-    streets = [(wxs[4 * k] - .5, wxs[4 * k]) for k in range(1, (n - 1) // 4 + 1)]
-    ground.append(multi([[Q(-.4, 4), Q(X + .4, 4), Q(X + .4, 4 + AW), Q(-.4, 4 + AW)]] +
-                        [[Q(a, -.4), Q(b, -.4), Q(b, 7 + AW + .4), Q(a, 7 + AW + .4)] for a, b in streets], "#5d646e"))
-    dash = ' stroke-dasharray="4 4" opacity=".85"'
-    ground.append(line(Q(-.4, 4 + AW / 2), Q(X + .4, 4 + AW / 2), "#fff", 1, dash))
-    rows = [[] for _ in range(7)]
-    for i in range(n):
-        x = wxs[i]
-        for d in range(7):
-            y = d + (AW if d >= 4 else 0)
-            dist = abs(x + .5 - center) / 12
-            under = bx0 - .5 <= x <= bx1 and d == 0
-            near = bx0 - 6 <= x <= bx1 + 2 and d >= 1  # keep the view of the billboard clear
-            lv = max(0, min(4, round(4.2 - 4 * dist + rng.uniform(-1.3, 1.1))))
-            if near:
-                lv = min(lv, 2 if d < 4 else 1)
-            if under:
-                ground.append(tile(x, y, "#e8e5df"))
-                rows[d].append((x, midrise(x + .1, x + .9, y + .1, y + .9, rng.choice(["#e3cfae", "#d9b38c", "#c9774a"]), 26, rng)))
-                continue
-            kind = ("park", "house", "shop", "midrise", "tower")[lv]
-            if kind == "park":
-                ground.append(tile(x, y, "#9fd17c"))
-                rows[d].append((x, park(x, y, rng)))
-            else:
-                ground.append(tile(x, y, "#e8e5df" if kind != "house" else "#b9df98"))
-                rows[d].append((x, zoned(kind, x, y, rng.uniform(.3, 1), rng)))
-    rows[0].append((bx1 + .01, billboard(bx0, bx1, .55, 32, 72, 26.8)))
-    cars_x = (lambda r: car(r.choice(CAR_COLORS), True, r.random() < .12))
-    avenue = (traffic((-.9, 4.2), (X + .9, 4.2), 8, 30, rng, cars_x) +
-              traffic((X + .9, 4 + AW - .2), (-.9, 4 + AW - .2), 8, 30, rng, cars_x))
-    lamps_far = "".join(lamp(x, 3.97) for x in [.8 + k * 2.6 for k in range(14)] if x < X)
-    lamps_near = "".join(lamp(x, 4 + AW + .03) for x in [2.1 + k * 2.6 for k in range(14)] if x < X)
-    clip = f'<clipPath id="board"><path d="M{Q(-.4, -.4, 18)[0]:.1f} {Q(-.4, -.4, 18)[1]:.1f}L{Q(X + .4, -.4, 18)[0]:.1f} {Q(X + .4, -.4, 18)[1]:.1f}L{Q(X + .4, 9, 0)[0]:.1f} {Q(X + .4, 9, 0)[1]:.1f}L{Q(-.4, 9, 0)[0]:.1f} {Q(-.4, 9, 0)[1]:.1f}Z"/></clipPath>'
-    city = "".join(ground)
-    for d in range(7):
-        city += "".join(c for _, c in sorted(rows[d], key=lambda t: t[0]))
-        if d == 3:
-            city += lamps_far + f'<g clip-path="url(#board)">{avenue}</g>' + lamps_near
-    # world origin so the billboard sits in the middle of the banner
-    cx, cy = Q(center, 2)
-    tx, ty = 450 - s * cx, 208 - s * cy
-    body = (clouds(rng, 5, (20, 120)) + f'<g transform="translate({tx:.1f} {ty:.1f}) scale({s})">{city}</g>' +
-            blimp(660, 19))
-    return frame(900, 300, body, clip)
+    """A calm name card: the name, a welcome line and a quiet flat skyline along the bottom."""
+    rng = random.Random(3)
+    w, h = 900, 220
+    skyline = ""
+    for color, base, tall, gap in (("#dce8f6", 34, 52, 2), ("#c9dbf0", 16, 32, 4)):
+        x = -10
+        while x < w + 10:
+            bw = rng.randint(16, 42)
+            calm = min(1, abs(x + bw / 2 - w / 2) / 330)  # lower under the text, taller towards the sides
+            bh = rng.randint(base // 2, base) + calm * (tall - base)
+            skyline += f'<rect x="{x}" y="{h - bh:.0f}" width="{bw}" height="{bh:.0f}" fill="{color}"/>'
+            if color == "#c9dbf0" and bw > 30 and rng.random() < .3:  # a few stepped roofs
+                skyline += f'<rect x="{x + bw / 4:.0f}" y="{h - bh - 7:.0f}" width="{bw / 2:.0f}" height="8" fill="{color}"/>'
+            x += bw + gap
+    # one tall tower with a slowly blinking light, the only motion on the card
+    tx = 742
+    skyline += (f'<rect x="{tx}" y="{h - 70}" width="22" height="70" fill="#c9dbf0"/>'
+                f'<path d="M{tx + 11} {h - 70}v-14" stroke="#c9dbf0" stroke-width="2"/>'
+                f'<circle cx="{tx + 11}" cy="{h - 85}" r="2.2" fill="#f87171">{blink(3.0, 0, .25)}</circle>')
+    text = (f'<text x="{w / 2}" y="104" text-anchor="middle" font-size="58" font-weight="800" letter-spacing="-1.5" '
+            f'fill="{INK}">Chunxu Han</text>'
+            f'<text x="{w / 2}" y="140" text-anchor="middle" font-size="17" font-weight="600" letter-spacing=".4" '
+            f'fill="{ACCENT}">Welcome to my city</text>')
+    return frame(w, h, skyline + text)
 
 
 # ---------- landmark cards ----------
 
-def card440(title, tagline, chip, scene, accent=ACCENT):
-    """One landmark: a building scene plus its title, a one-line description and a stat chip."""
+def card440(title, tagline, scene):
+    """One landmark: a building scene plus its title and a one-line description."""
     w, h = 440, 300
-    cw = 20 + 7.3 * len(chip)
     text = (f'<text x="26" y="44" font-size="24" font-weight="800" letter-spacing="-.4" fill="{INK}">{escape(title)}</text>')
     for k, part in enumerate(tagline):
         text += f'<text x="26" y="{68 + 18 * k}" font-size="13.5" fill="{SUB}">{escape(part)}</text>'
-    text += (f'<rect x="26" y="{h - 46}" width="{cw:.0f}" height="26" rx="13" fill="#ffffff" stroke="{shade(accent, .55)}"/>'
-             f'<text x="{26 + cw / 2:.0f}" y="{h - 28.5}" text-anchor="middle" font-size="13" font-weight="700" fill="{accent}">{escape(chip)}</text>')
-    return frame(w, h, sky(random.Random(len(title)), w, 2, (30, 120)) + scene + text)
+    return frame(w, h, sky(random.Random(len(title)), w, 2, (112, 160)) + scene + text)
 
 
 def plot(x0, x1, y0, y1, rng, trees=()):
@@ -219,7 +146,7 @@ def landmark_dailyjobmatch():
         bx, by = Q(a - .2 + k * (b - a + .4) / 4, .82, zb + 10.2)
         scene += f'<circle cx="{bx:.1f}" cy="{by:.1f}" r=".7" fill="#fde047">{blink(1.0, -.5 * (k % 2), .2)}</circle>'
     base = Q(.75, .75)
-    return card440("DailyJobMatch", ["n8n + LLM: LinkedIn jobs ranked", "against your CV, every day"], "★ 207 stars",
+    return card440("DailyJobMatch", ["n8n + LLM: LinkedIn jobs ranked", "against your CV, every day"],
                    scaled(scene, 2.55, base, (318, 262)))
 
 
@@ -280,7 +207,7 @@ def landmark_commit_diorama():
                   f'<path d="M{sx - .9:.1f} {sy - 2:.1f}h1.8" stroke="#fff" stroke-width=".8"/>')
     scene += crane(-.75, -.45, 52)
     base = Q(.8, .8)
-    return card440("commit-diorama", ["The tool that builds this city", "from my commits, every day"], "10 themes · MIT",
+    return card440("commit-diorama", ["The tool that builds this city", "from my commits, every day"],
                    scaled(scene, 2.5, base, (300, 246)))
 
 
@@ -339,7 +266,7 @@ def landmark_isoform():
               f'<circle cx="{fx:.1f}" cy="{fy - 11:.1f}" r="1.2" fill="#ef4444">{blink(1.6)}</circle>')
     base = Q(1.3, .75)
     return card440("IsoformSwitchAnalyzeR", ["Contributor · isoform switches", "with functional consequences"],
-                   "★ 137 · 14 commits", scaled(scene, 2.75, base, (300, 236)), accent="#2f8f52")
+                   scaled(scene, 2.75, base, (300, 236)))
 
 
 def smoke(x, y, z, rng):
@@ -387,75 +314,175 @@ def landmark_claude_skills():
         x0 = k * 2.15
         scene += workshop(x0, x0 + 1.85, 0, 1.2, wall, roof, label, rng)
     base = Q(3.1, .7)
-    return card440("Claude Code skills", ["Research-project workflows", "for AI coding agents"], "3 skills · open source",
-                   scaled(scene, 3.05, base, (292, 222)), accent="#b3541e")
+    return card440("Claude Code skills", ["Research-project workflows", "for AI coding agents"],
+                   scaled(scene, 3.05, base, (292, 222)))
 
 
 # ---------- metro map ----------
+# A career map: time runs left to right, each line is a domain, each station a public repo at its first commit.
+# Stations come from metro-data.json (public repos only); refresh it with `python3 assets/build.py --refresh-metro`.
 
-LINES = [  # name, colour, stations as (label, x, y, label side)
-    ("Omics", "#2da44e", [("R", 110, 118, "up"), ("Bioconductor", 214, 118, "up"), ("IsoformSwitchAnalyzeR", 352, 118, "up"),
-                          ("Bash", 440, 196, "left"), ("Nextflow", 552, 196, "down"), ("Snakemake", 664, 196, "down")]),
-    ("Data", "#3b82f6", [("Perl", 110, 276, "down"), ("Jupyter", 196, 276, "down"), ("SQL", 276, 276, "down"),
-                         ("Python", 356, 276, "up")]),
-    ("Infra", "#e8812f", [("Bash", 440, 196, "left"), ("Linux", 518, 276, "down"), ("Docker", 612, 276, "down"),
-                          ("Git", 720, 276, "up"), ("GitHub Actions", 812, 276, "down")]),
-    ("AI", "#8b5cf6", [("Python", 356, 276, "up"), ("LLMs", 476, 338, "down"), ("n8n", 566, 338, "down"),
-                       ("Claude Code", 660, 338, "down"), ("Git", 720, 276, "up")]),
+METRO_DATA = os.path.join(HERE, "metro-data.json")
+COURSERA = ["coursera_capstone", "Coursera_Data_Analysis_with_Python", "Coursera_DS", "Coursera_Python_project_for_DS", "Coursera_SQL"]
+LINES = [  # name, colour, stations as (label, repos, y, label side, bend into the station: "late" = run then 45°, "early" = 45° then run)
+    ("Omics research", "#2da44e", [
+        ("Cell–cell communication", ["CCC", "cell-cell-communication"], 140, "up"), ("scRNA doublets", ["Doublets"], 140, "up"),
+        ("PSSM motif scan", ["PSSM_projects"], 140, "up"), ("ISAR long-read", ["ISAR_long_read"], 140, "up"),
+        ("IsoformSwitchAnalyzeR", ["IsoformSwitchAnalyzeR"], 140, "up"), ("Protein isoform quant", ["pro_iso_quantify"], 140, "up"),
+        ("Hematopoiesis proteomics", ["Hema_Pro_Iso_DE"], 140, "up"), ("ISAR v2 paper", ["ISAR_v2_paper"], 140, "up"),
+        ("scBatch", ["scBatch"], 140, "up")]),
+    ("Data science", "#3b82f6", [
+        ("Coursera DS (5)", COURSERA, 245, "down"), ("SQL Mastery", ["SQL_Mastery"], 245, "above"),
+        ("DK bioinfo job market", ["Job_Bioinfo_DK"], 290, "up", "late")]),
+    ("Automation", "#e8812f", [
+        ("DailyJobMatch", ["DailyJobMatch"], 290, "left"), ("DK bioinfo job market", ["Job_Bioinfo_DK"], 290, "up"),
+        ("JobSniper", ["JobSniper"], 290, "up")]),
+    ("AI agents", "#8b5cf6", [
+        ("DailyJobMatch", ["DailyJobMatch"], 290, "left"), ("project-log", ["project-log-skill"], 355, "up", "early"),
+        ("project-wrap-up", ["project-wrap-up"], 355, "up"), ("structured-testing", ["structured-testing"], 355, "up"),
+        ("commit-diorama", ["commit-diorama"], 355, "up")]),
 ]
-INTERCHANGES = {"Bash", "Python", "Git"}
+
+
+def refresh_metro(user="chunxubioinfor", upstream=("IsoformAnalysisGroup/IsoformSwitchAnalyzeR",)):
+    """Rewrite metro-data.json from the GitHub API: the user's public non-fork repos plus upstream contributions."""
+    import json
+    import re
+    import subprocess
+
+    def gh(*args):
+        return subprocess.run(["gh", "api", *args], capture_output=True, text=True, check=True).stdout
+
+    def history(full, author):
+        q = f"repos/{full}/commits?per_page=1" + (f"&author={user}" if author else "")
+        head, body = gh("-i", q).split("\n[", 1)
+        latest = json.loads("[" + body)
+        if not latest:
+            return None
+        m = re.search(r'page=(\d+)>; rel="last"', head)
+        n = int(m.group(1)) if m else 1  # one commit per page, so the last page number is the commit count
+        first = json.loads(gh(f"{q}&page={n}"))
+        return {"first": first[0]["commit"]["author"]["date"][:10], "last": latest[0]["commit"]["author"]["date"][:10], "commits": n}
+
+    rows = []
+    for line in gh("--paginate", f"users/{user}/repos?per_page=100&type=owner",
+                   "--jq", ".[] | select(.private | not) | select(.fork | not) | {name, language, description}").splitlines():
+        r = json.loads(line)
+        if r["name"] == user:
+            continue
+        # own repos: fall back to all commits when old ones were made under an e-mail not linked to the account
+        h = history(f"{user}/{r['name']}", True) or history(f"{user}/{r['name']}", False)
+        if h:
+            rows.append({"repo": r["name"], **h, "language": r["language"], "description": r["description"]})
+    for full in upstream:
+        r = json.loads(gh(f"repos/{full}"))
+        rows.append({"repo": r["name"], **history(full, True), "language": r["language"], "description": r["description"], "upstream": full})
+    with open(METRO_DATA, "w", encoding="utf-8") as f:
+        json.dump(sorted(rows, key=lambda d: d["first"]), f, indent=1)
+    print(f"wrote {METRO_DATA} ({len(rows)} repos)")
+
+
+def stations():
+    """label -> (first commit date, total commits); every repo in the data file must be on the map."""
+    import json
+    data = {d["repo"]: d for d in json.load(open(METRO_DATA, encoding="utf-8"))}
+    used = {r for _, _, stops in LINES for _, repos, *_ in stops for r in repos}
+    assert used == set(data), f"repos missing from the map or the data: {sorted(used ^ set(data))}"
+    return {label: (min(datetime.date.fromisoformat(data[r]["first"]) for r in repos), sum(data[r]["commits"] for r in repos))
+            for _, _, stops in LINES for label, repos, *_ in stops}
+
+
+def year_scale(info, x0, x1, gap=26, pad=6):
+    """label -> x on a piecewise year scale: each calendar year gets an equal slice and a station sits at its real
+    first-commit date, then is nudged just enough to keep neighbours on a line apart (and room for 45° bends),
+    never out of its own year's slice. Returns (x per label, first year, slice width)."""
+    first = min(d for d, _ in info.values()).year
+    width = (x1 - x0) / (max(d for d, _ in info.values()).year - first + 1)
+
+    def at(d):
+        y0 = datetime.date(d.year, 1, 1)
+        return x0 + (d.year - first + (d - y0).days / (datetime.date(d.year + 1, 1, 1) - y0).days) * width
+
+    pos = {label: at(d) for label, (d, _) in info.items()}
+    lo = {label: x0 + (d.year - first) * width + pad for label, (d, _) in info.items()}
+    hi = {label: v + width - 2 * pad for label, v in lo.items()}
+    for _ in range(3):  # interchanges sit on two lines, so let the constraints settle
+        for _, _, stops in LINES:
+            pairs = [((a[0], a[2]), (b[0], b[2])) for a, b in zip(stops, stops[1:])]
+            for (a, ya), (b, yb) in pairs:
+                pos[b] = min(max(pos[b], pos[a] + max(gap, abs(yb - ya) + 14)), hi[b])
+            for (a, ya), (b, yb) in reversed(pairs):
+                pos[a] = max(min(pos[a], pos[b] - max(gap, abs(yb - ya) + 14)), lo[a])
+    assert all(lo[k] <= v <= hi[k] for k, v in pos.items()), "a station left its year"
+    return pos, first, width
 
 
 def route(stops):
-    """Transit-map route through the stations: horizontal runs and 45-degree diagonals, rounded corners."""
-    pts = [stops[0]]
-    for (ax, ay), (bx, by) in zip(stops, stops[1:]):
-        dx, dy = bx - ax, by - ay
-        if dy and abs(dx) != abs(dy):  # bend: diagonal first, then horizontal
-            k = abs(dy) * (1 if dx > 0 else -1)
-            pts.append((ax + k, by))
+    """Transit-map path through (x, y, bend) stops: horizontal runs and 45° diagonals with rounded corners."""
+    pts = [stops[0][:2]]
+    for (ax, ay, _), (bx, by, bend) in zip(stops, stops[1:]):
+        k = abs(by - ay) * (1 if bx > ax else -1)
+        if by != ay:
+            pts.append((ax + k, by) if bend == "early" else (bx - k, ay))
         pts.append((bx, by))
-    d, r = f"M{pts[0][0]} {pts[0][1]}", 14
+    d, r = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}", 16
     for p, c, nx in zip(pts, pts[1:], pts[2:] + [None]):
-        if nx is None or (c[0] - p[0]) * (nx[1] - c[1]) == (c[1] - p[1]) * (nx[0] - c[0]):
-            d += f"L{c[0]} {c[1]}"
+        if nx is None or abs((c[0] - p[0]) * (nx[1] - c[1]) - (c[1] - p[1]) * (nx[0] - c[0])) < 1e-6:
+            d += f"L{c[0]:.1f} {c[1]:.1f}"
             continue
         l1, l2 = math.dist(p, c), math.dist(c, nx)
         a = (c[0] - (c[0] - p[0]) * r / l1, c[1] - (c[1] - p[1]) * r / l1)
         b = (c[0] + (nx[0] - c[0]) * r / l2, c[1] + (nx[1] - c[1]) * r / l2)
-        d += f"L{a[0]:.1f} {a[1]:.1f}Q{c[0]} {c[1]} {b[0]:.1f} {b[1]:.1f}"
-    return d, sum(math.dist(p, c) for p, c in zip(pts, pts[1:]))
+        d += f"L{a[0]:.1f} {a[1]:.1f}Q{c[0]:.1f} {c[1]:.1f} {b[0]:.1f} {b[1]:.1f}"
+    return d
 
 
 def metro():
-    w, h = 900, 390
-    body = (f'<text x="34" y="46" font-size="12" font-weight="700" letter-spacing="2.4" fill="{ACCENT}">CHUNXU CITY METRO</text>'
-            f'<text x="34" y="66" font-size="13.5" fill="{SUB}">My tech stack, one line per craft</text>')
-    tracks, trains, stations, labels, seen = [], [], [], [], set()
-    for k, (name, color, stops) in enumerate(LINES):
-        d, length = route([(x, y) for _, x, y, _ in stops])
+    w, h = 900, 440
+    info = stations()
+    xs, first_year, width = year_scale(info, 58, 790)
+    seen = {}
+    for _, _, stops in LINES:
+        for label, *_ in stops:
+            seen[label] = seen.get(label, 0) + 1
+    tracks, dots, labels, drawn = [], [], [], set()
+    for name, color, stops in LINES:
+        pts = [(xs[st[0]], st[2], st[4] if len(st) > 4 else "late") for st in stops]
+        d = route(pts)
         tracks.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')
-        dur = length / 38
-        trains.append(f'<g><animateMotion path="{d}" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" dur="{2 * dur:.1f}s" '
-                      f'begin="-{k * 2.3:.1f}s" repeatCount="indefinite"/>'
-                      f'<rect x="-7" y="-4.5" width="14" height="9" rx="4.5" fill="#ffffff" stroke="{color}" stroke-width="2.2"/>'
-                      f'<circle r="1.8" fill="{color}"/></g>')
-        for label, x, y, side in stops:
-            if label in seen:
+        for (label, _, y, side, *_), (sx, _, _) in zip(stops, pts):
+            if label in drawn:
                 continue
-            seen.add(label)
-            big = label in INTERCHANGES
-            stations.append(f'<circle cx="{x}" cy="{y}" r="{9.5 if big else 6.2}" fill="#ffffff" stroke="{INK if big else color}" '
-                            f'stroke-width="{3.4 if big else 3}"/>')
-            lx, ly, anchor = {"up": (x, y - 17, "middle"), "down": (x, y + 26, "middle"), "left": (x - 17, y + 4.5, "end")}[side]
-            labels.append(f'<text x="{lx}" y="{ly}" text-anchor="{anchor}" font-size="{13.5 if big else 13}" '
-                          f'font-weight="{700 if big else 500}" fill="{INK}">{escape(label)}</text>')
-    legend = '<rect x="704" y="34" width="166" height="104" rx="10" fill="#ffffff" opacity=".85" stroke="#d0d7de"/>'
+            drawn.add(label)
+            commits = info[label][1]
+            if seen[label] > 1:  # interchange
+                r = 10
+                dots.append(f'<rect x="{sx - 12:.1f}" y="{y - 10}" width="24" height="20" rx="10" fill="#ffffff" stroke="{INK}" stroke-width="3.2"/>')
+            else:
+                r = min(9.5, 5 + .9 * math.log2(commits))
+                dots.append(f'<circle cx="{sx:.1f}" cy="{y}" r="{r:.1f}" fill="#ffffff" stroke="{color}" stroke-width="3"/>')
+            weight = 700 if seen[label] > 1 or commits >= 14 else 500
+            txt = f'font-size="12.5" font-weight="{weight}" fill="{INK}">{escape(label)}</text>'
+            if side == "up":
+                labels.append(f'<text transform="translate({sx + 5:.1f} {y - 16:.1f}) rotate(-45)" {txt}')
+            elif side == "down":
+                labels.append(f'<text transform="translate({sx + 5:.1f} {y + 24:.1f}) rotate(45)" {txt}')
+            elif side == "above":
+                labels.append(f'<text x="{sx:.1f}" y="{y - r - 9:.1f}" text-anchor="middle" {txt}')
+            else:  # left
+                labels.append(f'<text x="{sx - 18:.1f}" y="{y + 4.5:.1f}" text-anchor="end" {txt}')
+    years = round((790 - 58) / width)
+    axis = f'<path d="M48 400H{w - 40}" stroke="#94a3b8" stroke-opacity=".45" stroke-width="1"/>'
+    for k in range(years + 1):  # ticks on the year boundaries, each year named in the middle of its slice
+        axis += f'<path d="M{58 + k * width:.1f} 396v8" stroke="#94a3b8" stroke-width="1"/>'
+        if k < years:
+            axis += f'<text x="{58 + (k + .5) * width:.1f}" y="421" text-anchor="middle" font-size="12" fill="{SUB}">{first_year + k}</text>'
+    legend = '<rect x="712" y="24" width="172" height="106" rx="10" fill="#ffffff" fill-opacity=".85" stroke="#d0d7de"/>'
     for k, (name, color, _) in enumerate(LINES):
-        y = 56 + k * 22
-        legend += (f'<path d="M720 {y}h26" stroke="{color}" stroke-width="7" stroke-linecap="round"/>'
-                   f'<text x="756" y="{y + 4.5}" font-size="13" fill="{INK}">{name} line</text>')
-    return frame(w, h, body + "".join(tracks) + "".join(stations) + "".join(trains) + "".join(labels) + legend)
+        y = 46 + k * 22
+        legend += (f'<path d="M728 {y}h24" stroke="{color}" stroke-width="7" stroke-linecap="round"/>'
+                   f'<text x="762" y="{y + 4.5}" font-size="12.5" fill="{INK}">{name}</text>')
+    return frame(w, h, axis + "".join(tracks) + "".join(dots) + "".join(labels) + legend)
 
 
 # ---------- footer ----------
@@ -515,6 +542,8 @@ ASSETS = {
 
 def main():
     import xml.etree.ElementTree as ET
+    if "--refresh-metro" in sys.argv:
+        refresh_metro()
     for name, make in ASSETS.items():
         svg = make()
         ET.fromstring(svg)  # well-formed, or fail loudly
