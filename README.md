@@ -11,7 +11,10 @@
 Every lot is one day of my GitHub activity: parks on quiet days, houses, shops and towers on busy ones.
 Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/commit-diorama), which I made.
 
-[![My contributions as an isometric city](https://raw.githubusercontent.com/chunxubioinfor/chunxubioinfor/diorama/metropolis.svg)](https://github.com/chunxubioinfor/commit-diorama)
+<a href="https://github.com/chunxubioinfor/commit-diorama"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/chunxubioinfor/chunxubioinfor/diorama/metropolis-night.svg">
+  <img alt="My contributions as an isometric city" src="https://raw.githubusercontent.com/chunxubioinfor/chunxubioinfor/diorama/metropolis.svg">
+</picture></a>
 
 ## 🏢 Landmarks
 
@@ -31,7 +34,7 @@ Rebuilt every night by [**commit-diorama**](https://github.com/chunxubioinfor/co
 ## 🚧 Under construction
 
 - 🧬 **Isoform-level proteomics & transcriptomics**: quantification pipelines and benchmarking with the [Isoform Analysis Group](https://github.com/IsoformAnalysisGroup), around [IsoformSwitchAnalyzeR](https://github.com/IsoformAnalysisGroup/IsoformSwitchAnalyzeR)
-- 🏗️ **New districts for [commit-diorama](https://github.com/chunxubioinfor/commit-diorama)**: night skylines for dark mode are next
+- 🏗️ **New districts for [commit-diorama](https://github.com/chunxubioinfor/commit-diorama)**: the city now lights up at night when you browse GitHub in dark mode
 - 🤖 **AI agents for research**: Claude Code skills that keep projects logged, tested and ready to hand over: [project-log](https://github.com/chunxubioinfor/project-log-skill) · [project-wrap-up](https://github.com/chunxubioinfor/project-wrap-up) · [structured-testing](https://github.com/chunxubioinfor/structured-testing)
 
 ## 📮 City hall
