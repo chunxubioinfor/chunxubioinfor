@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the "Chunxu City" README artwork in commit-diorama's metropolis style.
 
-Usage: python3 assets/build.py   (writes the SVGs next to this file)
-Needs commit-diorama: `pip install git+https://github.com/chunxubioinfor/commit-diorama`,
+Usage: python3 assets/build.py   (writes the SVGs next to this file: <name>.svg for light mode, <name>-night.svg for dark)
+Needs commit-diorama 1.2.0+ (night mode): `pip install git+https://github.com/chunxubioinfor/commit-diorama`,
 or a checkout next to this repository (../commit-diorama).
 """
 import math
@@ -17,16 +17,22 @@ try:
 except ImportError:
     sys.path.insert(0, os.path.join(HERE, "..", "..", "commit-diorama"))
 
+from commit_diorama import night  # noqa: E402
 from commit_diorama.engine import FONT, card, clouds, faces, shade  # noqa: E402
 from commit_diorama.themes.city import common  # noqa: E402
 from commit_diorama.themes.city.common import (  # noqa: E402
     CAR_COLORS, D, GLASS, GREENS, Q, box, car, fq, glaze, lamp, line, multi, poly, rq, tile, top_quad, tower, traffic, tree, windows)
 from commit_diorama.themes.city.construction import construction_site  # noqa: E402
-from commit_diorama.themes.city.metropolis import zoned  # noqa: E402
+from commit_diorama.themes.city.metropolis import NEON, PANES, zoned  # noqa: E402
 
 ACCENT, INK, SUB = "#4a6fbd", "#1f2937", "#57606a"
 SKY = ("#d5eafb", "#f7fbff")
 SLOPE = common.U[1] / common.U[0]  # screen rise per pixel along a front face (+x world direction)
+
+# Night (GitHub dark mode): commit-diorama's metropolis night look, set per asset by main(); None draws the day.
+LOOK = None
+night.TEXT.update({INK: "#e6edf3", ACCENT: "#8fb4ff", SUB: "#d1d9e0"})  # this file's ink, accent and sublines, lifted for dark text
+LIGHTS = ["#fde68a", "#e0f2fe", "#fde047", "#f87171", "#ef4444", "#4ade80"]  # lit windows, signs, beacons stay bright
 
 
 def view(ox, oy):
@@ -36,7 +42,7 @@ def view(ox, oy):
 
 def frame(w, h, body, defs="", bg=SKY):
     """The commit-diorama card at any size: rounded, sky gradient, subtle border."""
-    return card(body, bg, defs, w, h)
+    return card(body, bg, defs, w, h, LOOK)
 
 
 def face_text(x, y, z, text, size, fill, weight=700, anchor="start", spacing=0):
@@ -75,6 +81,12 @@ def banner():
             skyline += f'<rect x="{x}" y="{h - bh:.0f}" width="{bw}" height="{bh:.0f}" fill="{color}"/>'
             if color == "#c9dbf0" and bw > 30 and rng.random() < .3:  # a few stepped roofs
                 skyline += f'<rect x="{x + bw / 4:.0f}" y="{h - bh - 7:.0f}" width="{bw / 2:.0f}" height="8" fill="{color}"/>'
+            if LOOK and color == "#c9dbf0":
+                wr = random.Random(x)
+                for wy in range(int(h - bh) + 6, h - 4, 7):
+                    for wx in range(x + 3, x + bw - 4, 6):
+                        if wr.random() < .45:
+                            skyline += f'<rect x="{wx}" y="{wy}" width="3" height="3.4" fill="#fde68a"/>'
             x += bw + gap
     # one tall tower with a slowly blinking light, the only motion on the card; right of the text block
     tx = 818
@@ -105,10 +117,11 @@ def button(label, icon, h=36):
     """A small pale-blue pill in the banner's palette: icon plus label, sized to the label."""
     tw = 7.9 * len(label)  # shortcut: average glyph width at 14 px semibold, fine for these two fixed labels
     w = round(16 + 20 + 8 + tw + 18)
+    fill, stroke, ink = ("#eef4fc", "#c9dbf0", ACCENT) if LOOK is None else ("#161b22", "#30363d", "#8fb4ff")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">'
-            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{h / 2 - .5}" fill="#eef4fc" stroke="#c9dbf0"/>'
+            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{h / 2 - .5}" fill="{fill}" stroke="{stroke}"/>'
             f'<g transform="translate(16 {(h - 20) / 2}) scale({20 / 26:.4f})">{icon}</g>'
-            f'<text x="44" y="{h / 2 + 4.9:.1f}" font-size="14" font-weight="600" fill="{ACCENT}">{escape(label)}</text></svg>')
+            f'<text x="44" y="{h / 2 + 4.9:.1f}" font-size="14" font-weight="600" fill="{ink}">{escape(label)}</text></svg>')
 
 
 # ---------- landmark cards ----------
@@ -376,6 +389,7 @@ def route(stops):
 
 def metro():
     w, h = 900, 400
+    paper, ring = ("#ffffff", INK) if LOOK is None else ("#0d1117", "#c9d1d9")
     lines_at = {}
     for _, _, stops in METRO_LINES:
         for name, *_ in stops:
@@ -390,9 +404,9 @@ def metro():
             drawn.add(name)
             hub = lines_at[name] > 1
             if hub:
-                dots.append(f'<rect x="{x - 13}" y="{y - 10}" width="26" height="20" rx="10" fill="#ffffff" stroke="{INK}" stroke-width="3.2"/>')
+                dots.append(f'<rect x="{x - 13}" y="{y - 10}" width="26" height="20" rx="10" fill="{paper}" stroke="{ring}" stroke-width="3.2"/>')
             else:
-                dots.append(f'<circle cx="{x}" cy="{y}" r="6.5" fill="#ffffff" stroke="{color}" stroke-width="3.2"/>')
+                dots.append(f'<circle cx="{x}" cy="{y}" r="6.5" fill="{paper}" stroke="{color}" stroke-width="3.2"/>')
             txt = f'font-size="12.5" font-weight="{700 if hub else 500}" fill="{INK}">{escape(name)}</text>'
             if side == "above":
                 labels.append(f'<text x="{x}" y="{y - 17}" text-anchor="middle" {txt}')
@@ -400,7 +414,7 @@ def metro():
                 labels.append(f'<text x="{x}" y="{y + 28}" text-anchor="middle" {txt}')
             else:  # below-left, for the corner interchange
                 labels.append(f'<text x="{x - 4}" y="{y + 30}" text-anchor="middle" {txt}')
-    legend = '<rect x="716" y="278" width="160" height="100" rx="10" fill="#ffffff" fill-opacity=".85" stroke="#d0d7de"/>'
+    legend = f'<rect x="716" y="278" width="160" height="100" rx="10" fill="{paper}" fill-opacity=".85" stroke="#d0d7de"/>'
     for k, (name, color, _) in enumerate(METRO_LINES):
         y = 296 + k * 17
         legend += (f'<path d="M732 {y}h22" stroke="{color}" stroke-width="6" stroke-linecap="round"/>'
@@ -464,15 +478,38 @@ ASSETS = {
 }
 
 
+# Night overrides per asset: where the moon sits (clear of the text) and how many stars; the metro map is a plain dark board.
+NIGHT_SPEC = {
+    "banner.svg": dict(moon=(150, 66, 11), stars=46),
+    "footer-city.svg": dict(moon=(0, 0, 0), stars=16),
+    "metro.svg": dict(moon=(0, 0, 0), stars=0, sky=("#161b22", "#161b22"),
+                      neon=[c for _, c, _ in METRO_LINES] + ["#0d1117", "#c9d1d9"]),
+}
+
+
+_sky = night._sky
+night._sky = lambda look, seed=7: _sky(look, look.get("seed", seed))  # a different starfield per card
+
+
+def night_look(name):
+    spec = {"moon": (0, 0, 0), "stars": 26, "seed": len(name), "neon": NEON + LIGHTS,  # landmark cards: stars, no moon
+            "panes": {**PANES, **night.window_panes(("#8fb8e0",)),  # + the isar glaze and the DailyJobMatch tower's own glass
+                      shade("#6f9bd6", .4): "front", shade("#6f9bd6", .2): "right"}, **NIGHT_SPEC.get(name, {})}
+    return night.look("night", **spec)
+
+
 def main():
     import xml.etree.ElementTree as ET
+    global LOOK
     for name, make in ASSETS.items():
-        svg = make()
-        ET.fromstring(svg)  # well-formed, or fail loudly
-        assert len(svg) < 300_000, (name, len(svg))
-        with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
-            f.write(svg)
-        print(f"wrote assets/{name} ({len(svg) // 1024} KB)")
+        for out, LOOK in ((name, None), (name.replace(".svg", "-night.svg"), night_look(name))):
+            svg = make()
+            ET.fromstring(svg)  # well-formed, or fail loudly
+            assert len(svg) < 300_000, (out, len(svg))
+            with open(os.path.join(HERE, out), "w", encoding="utf-8") as f:
+                f.write(svg)
+            print(f"wrote assets/{out} ({len(svg) // 1024} KB)")
+    LOOK = None
 
 
 if __name__ == "__main__":
