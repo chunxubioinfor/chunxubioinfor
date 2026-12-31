@@ -15,6 +15,7 @@ jobs:
       - uses: chunxubioinfor/commit-diorama@v1   # my own action
         with:
           themes: metropolis
+          night: true   # also metropolis-night.svg for dark-mode visitors
 
       - uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453   # v4.1.0, pinned: it can push to this repo
         with:
